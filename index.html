@@ -3,567 +3,485 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Agência de Marketing e Acessoria Empresarial">
-    <title>Agência SevMarket</title>
-    
+    <meta name="description" content="SevMarket — Desenvolvimento de landing pages, atendimento automático com IA e sistemas web sob medida.">
+    <title>SevMarket | Soluções Digitais</title>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQE2S23LQJ"></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-HQE2S23LQJ');
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HQE2S23LQJ');
     </script>
 
-    <!-- Links (CSS)-->
-    <link rel="preload" as="image" href="./imagens/branding/faxada_da_empresa.webp" fetchpriority="high">
-    <link rel="stylesheet" href="assets/style.css">
-    <link rel="stylesheet" href="assets/bootstrap-purged.min.css">
-    <link rel="icon" type="image/svg+xml" href="imagens/branding/icon.svg">
-</head>    
-<body class="body">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <div id="splashScreen" class="splash-screen">
-        <img src="./imagens/branding/logo_preloader.webp" alt="Logo da Agência" class="logo">
-        <span class="loader-line"><span class="loader-line-inner"></span></span>
-    </div>
+    <!-- Preload responsivo da fachada -->
+    <link
+        rel="preload"
+        as="image"
+        href="./imagens/branding/faxada_da_empresa_2k.webp"
+        imagesrcset="./imagens/branding/faxada_da_empresa.webp 1200w, ./imagens/branding/faxada_da_empresa_2k.webp 2560w"
+        imagesizes="100vw"
+        fetchpriority="high"
+    >
+
+    <!-- CSS principal (compilado do style.scss) -->
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="icon" type="image/svg+xml" href="imagens/branding/icon.svg">
+</head>
+<body>
+
+    <!-- Header fixo -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a href="#start" class="brand-logo" aria-label="SevMarket Início">
+                <span class="brand-dot"></span>
+                Sev<strong>Market</strong>
+            </a>
+
+            <nav class="header-nav" aria-label="Navegação principal">
+                <a href="#solucoes">Soluções</a>
+                <a href="#complementares">Adicionais</a>
+                <a href="#faq">Dúvidas</a>
+            </nav>
+
+            <a href="#contact-diagnostic" class="btn-header">
+                Pedir orçamento
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
+                </svg>
+            </a>
+        </div>
+    </header>
 
     <main>
-        <!-- Sessão Hero -->
+        <!-- 1. HERO -->
         <section class="hero" id="start">
-
-            <img 
-                src="./imagens/branding/faxada_da_empresa_2k.webp" 
+            <img
+                src="./imagens/branding/faxada_da_empresa_2k.webp"
                 srcset="
                     ./imagens/branding/faxada_da_empresa.webp 1200w,
                     ./imagens/branding/faxada_da_empresa_2k.webp 2560w
                 "
                 sizes="100vw"
-                width="2560" 
-                height="1440" 
-                alt="Fachada de fundo" 
+                width="2560"
+                height="1440"
+                alt="Fachada da SevMarket"
                 class="hero-bg-img"
-                fetchpriority="high" 
+                fetchpriority="high"
             >
 
-            <div class="main-view">
+            <div class="hero-content">
+                <span class="hero-kicker">Soluções Digitais</span>
+                <h1 class="hero-title">
+                    Sites, IA e sistemas <span>sob medida.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Páginas rápidas, pré-atendimento automático com IA e sistemas web para estruturar sua operação e vender no WhatsApp.
+                </p>
 
-                <div id="hero-default" class="hero-default content-box p-lg-4">
-                    <span class="brand-tag mb-2 d-inline-block">Tenha Posicionamento Premium</span>
-                    
-                    <h1 id="hero-title" class="hero-title">Seja a <span class="text-outline">única</span> escolha</h1>
-                    <p id="hero-desc" class="hero-desc">
-                        No mercado atual, quem não se destaca, desaparece. <br> 
-                        Elevamos o padrão da sua comunicação visual e estratégica para que você 
-                        pare de brigar por preço e passe a ser escolhido pelo seu valor de mercado.
-                    </p>
-                    
-                    <a href="#contact-diagnostic" class="btn btn-brand">Quero Vender Mais</a>
-                </div>
-
-                <div id="content-sites" class="hero-tab">
-                    <div class="content">
-                        <span class="brand-tag">Web Design & Performance</span>
-                        <h1 class="text-title display-5 fw-bold mb-3">Sua máquina de vendas 24 horas.</h1>
-                        <p class="text-subtitle text-muted">
-                            Não entregamos apenas código.
-                            Criamos ecossistemas digitais e Landing Pages projetadas com neurociência para transformar visitantes em leads qualificados. 
-                        </p>
-                        <div class="image">
-                            <img src="imagens/svg_hero/svg_site.svg" width="750" height="500" alt="Gráfico de vendas subindo" class="img-fluid floating-animate">
-                        </div>
-                    </div>
-                </div>
-
-                <div id="content-video" class="hero-tab">
-                    <div class="content">
-                        <span class="brand-tag">Produção Audiovisual</span>
-                        <h1 class="text-title display-5 fw-bold mb-3">Vídeos que geram desejo</h1>
-                        <p class="text-subtitle text-muted">
-                            A atenção do cliente vale ouro. Unimos roteiro estratégico e qualidade cinematográfica para criar conteúdos impossíveis de ignorar no feed.
-                        </p>
-                        <div class="image">
-                            <img src="imagens/svg_hero/svg_conteudo.svg" width="500" height="500" alt="Gráfico de vendas subindo" class="img-fluid floating-animate">
-                        </div>
-                    </div>
-                </div>
-
-                <div id="content-ads" class="hero-tab">
-                    <div class="content">
-                        <span class="brand-tag">Tráfego Pago & Dados</span>
-                        <h1 class="text-title display-5 fw-bold mb-3">Apareça para quem quer comprar.</h1>
-                        <p class="text-subtitle text-muted">
-                            Chega de queimar dinheiro impulsionando post. Criamos campanhas baseadas em dados para escalar seu faturamento de forma previsível.
-                        </p>
-                        <div class="image">
-                            <img src="imagens/svg_hero/svg_trafego.svg" width="750" height="500" alt="Gráfico de vendas subindo" class="img-fluid floating-animate">
-                        </div>
-                    </div>
-                </div>
-
-                <div id="content-branding" class="hero-tab">
-                    <div class="content">
-                        <span class="brand-tag">Branding & Design</span>
-                        <h1 class="text-title display-5 fw-bold mb-3">O fim do amadorismo</h1>
-                        <p class="text-subtitle text-muted">
-                            Sua imagem dita quanto você pode cobrar. Construímos identidades visuais que comunicam profissionalismo, confiança e autoridade imediata.
-                        </p>
-                        <div class="image">
-                            <img src="imagens/svg_hero/svg_autoridade.svg" width="500" height="500" alt="Gráfico de vendas subindo" class="img-fluid floating-animate">
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-            
-            <div class="vertical-menu">
-                <div class="menu-buttons">
-                    <button data-target="content-sites">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-laptop" viewBox="0 0 16 16">
-                            <path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"/>
+                <div class="hero-actions">
+                    <a href="#contact-diagnostic" class="btn-primary-sev">
+                        Pedir orçamento
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
                         </svg>
-                        Páginas que Vendem
-                    </button>
-                    <button data-target="content-video">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-camera-reels" viewBox="0 0 16 16">
-                            <path d="M6 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0M1 3a2 2 0 1 0 4 0 2 2 0 0 0-4 0"/>
-                            <path d="M9 6h.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 7.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 16H2a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm6 8.73V7.27l-3.5 1.555v4.35zM1 8v6a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1"/>
-                            <path d="M9 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6M7 3a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>
-                        </svg>
-                        Conteúdo de Alto Impacto
-                    </button>
-                    <button data-target="content-ads">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-megaphone" viewBox="0 0 16 16">
-                            <path d="M13 2.5a1.5 1.5 0 0 1 3 0v11a1.5 1.5 0 0 1-3 0v-.214c-2.162-1.241-4.49-1.843-6.912-2.083l.405 2.712A1 1 0 0 1 5.51 15.1h-.548a1 1 0 0 1-.916-.599l-1.85-3.49-.202-.003A2.014 2.014 0 0 1 0 9V7a2.02 2.02 0 0 1 1.992-2.013 75 75 0 0 0 2.483-.075c3.043-.154 6.148-.849 8.525-2.199zm1 0v11a.5.5 0 0 0 1 0v-11a.5.5 0 0 0-1 0m-1 1.35c-2.344 1.205-5.209 1.842-8 2.033v4.233q.27.015.537.036c2.568.189 5.093.744 7.463 1.993zm-9 6.215v-4.13a95 95 0 0 1-1.992.052A1.02 1.02 0 0 0 1 7v2c0 .55.448 1.002 1.006 1.009A61 61 0 0 1 4 10.065m-.657.975 1.609 3.037.01.024h.548l-.002-.014-.443-2.966a68 68 0 0 0-1.722-.082z"/>
-                        </svg>
-                        Anúncios Estratégicos</button>
-                    <button data-target="content-branding">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-check" viewBox="0 0 16 16">
-                            <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>
-                            <path d="M8.256 14a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1z"/>
-                        </svg>
-                        Identidade de Autoridade</button>
-                    <!--a href="#ebook-download">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-journal-arrow-down" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M8 5a.5.5 0 0 1 .5.5v3.793l1.146-1.147a.5.5 0 0 1 .708.708l-2 2a.5.5 0 0 1-.708 0l-2-2a.5.5 0 1 1 .708-.708L7.5 9.293V5.5A.5.5 0 0 1 8 5"/>
-                            <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"/>
-                            <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z"/>
-                        </svg>
-                        Nosso E-book
-                    </a--> 
+                    </a>
+                    <a href="#solucoes" class="btn-ghost-sev">Ver soluções</a>
                 </div>
             </div>
 
-            <div class="mobile-menu">
-                <div class="mobile-buttons">
-                    <button data-target="content-sites" aria-label="Páginas Web">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-laptop" viewBox="0 0 16 16">
-                            <path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"/>
-                        </svg>
-                    </button>
-                    <button data-target="content-video" aria-label="Conteúdo de Alto Impacto">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-camera-reels" viewBox="0 0 16 16">
-                            <path d="M6 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0M1 3a2 2 0 1 0 4 0 2 2 0 0 0-4 0"/>
-                            <path d="M9 6h.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 7.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 16H2a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm6 8.73V7.27l-3.5 1.555v4.35zM1 8v6a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1"/>
-                            <path d="M9 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6M7 3a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>
-                        </svg>
-                    </button>
-                    <button data-target="content-ads" aria-label="Anúncios Estratégicos">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-megaphone" viewBox="0 0 16 16">
-                            <path d="M13 2.5a1.5 1.5 0 0 1 3 0v11a1.5 1.5 0 0 1-3 0v-.214c-2.162-1.241-4.49-1.843-6.912-2.083l.405 2.712A1 1 0 0 1 5.51 15.1h-.548a1 1 0 0 1-.916-.599l-1.85-3.49-.202-.003A2.014 2.014 0 0 1 0 9V7a2.02 2.02 0 0 1 1.992-2.013 75 75 0 0 0 2.483-.075c3.043-.154 6.148-.849 8.525-2.199zm1 0v11a.5.5 0 0 0 1 0v-11a.5.5 0 0 0-1 0m-1 1.35c-2.344 1.205-5.209 1.842-8 2.033v4.233q.27.015.537.036c2.568.189 5.093.744 7.463 1.993zm-9 6.215v-4.13a95 95 0 0 1-1.992.052A1.02 1.02 0 0 0 1 7v2c0 .55.448 1.002 1.006 1.009A61 61 0 0 1 4 10.065m-.657.975 1.609 3.037.01.024h.548l-.002-.014-.443-2.966a68 68 0 0 0-1.722-.082z"/>
-                        </svg>
-                    </button>
-                    <button data-target="content-branding" aria-label="Identidade de Autoridade">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-check" viewBox="0 0 16 16">
-                            <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>
-                            <path d="M8.256 14a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1z"/>
-                        </svg>
-                    </button>
-                    <!--a href="#ebook-download">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-journal-arrow-down" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M8 5a.5.5 0 0 1 .5.5v3.793l1.146-1.147a.5.5 0 0 1 .708.708l-2 2a.5.5 0 0 1-.708 0l-2-2a.5.5 0 1 1 .708-.708L7.5 9.293V5.5A.5.5 0 0 1 8 5"/>
-                            <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"/>
-                            <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z"/>
-                        </svg>
-                    </a-->
-                </div>
+            <div class="hero-scroll-hint" aria-hidden="true">
+                <span>Role</span>
+                <div class="scroll-line"></div>
             </div>
         </section>
 
-
-        <!-- Sessão de portifólio -->
-
-        <section class="portfolio-presentation">
-            
-            <div class="container-fluid px-0 mb-5">
-                <div class="section-title text-center mb-4">
-                    <small class="text-uppercase tracking-widest text-muted">Empresas que confiam no nosso trabalho</small>
+        <!-- 2. VITRINE HORIZONTAL TRAVADA -->
+        <section class="solutions-showcase" id="solucoes">
+            <div class="container showcase-header">
+                <div class="showcase-heading">
+                    <span class="section-tag">Serviços principais</span>
+                    <h2>O que <span>construímos</span></h2>
                 </div>
-                
-                <div class="logo-slider">                
-                    <div class="logo-track" id="logoTrack">
-                        <img src="imagens/logo_clientes/decodificando.webp" data-target="deco" width="100" height="65" alt="Cliente 1">
-                        <img src="imagens/logo_clientes/psi_sandy.webp" data-target="psi" width="100" height="74" alt="Cliente 2">
-                        <img src="imagens/logo_clientes/arthur_nutri.webp" data-target="nutri" width="100" height="100" alt="Cliente 3">
-                        <img src="imagens/logo_clientes/buffet_castelo.webp" data-target="kids" width="100" height="138" alt="Cliente 4">
+
+                <div class="showcase-controls">
+                    <div class="solutions-counter" aria-live="polite">
+                        <span class="solutions-counter-current">01</span>
+                        <span class="divider">/</span>
+                        <span>04</span>
                     </div>
-                </div>
-            </div>
-
-            <div class="container-fluid">
-                <div class="row g-4 portfolio-preview">
-
-                    <div class="text-center mb-2">
-                        <h1 class="h4 text-uppercase tracking-widest text-muted" style="font-weight: 700;">nossos projetos</h1>
+                    <div class="solutions-progress-bar" aria-hidden="true">
+                        <div class="solutions-progress-fill"></div>
                     </div>
-
-                    <div class="col-md-4 col-lg-4">
-                        <a href="paginas/ecossistemas_digitais.html" class="project-card d-block text-decoration-none">
-                            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=60&w=800&h=600&fm=webp&auto=format&fit=crop" width="800" height="600" alt="Ecossistemas Digitais" loading="lazy">
-                            <div class="card-overlay">
-                                <div class="glass-header">
-                                    <h1 class="h3">Ecossistemas Digitais</h1>
-                                    <span class="view-more">Ver Projetos 
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
-                                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="col-md-4 col-lg-4 offset-lg-0">
-                        <a href="paginas/performace_de_marca.html" class="project-card d-block text-decoration-none">
-                            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=60&w=800&h=600&fm=webp&auto=format&fit=crop" width="800" height="600" alt="Performance de Marca" loading="lazy">
-                            <div class="card-overlay">
-                                <div class="glass-header">
-                                    <h1 class="h3">Performance de Marca</h1>
-                                    <span class="view-more">Ver Projetos 
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
-                                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="col-md-4 col-lg-4">
-                        <a href="paginas/producao_de_autoridade.html" class="project-card d-block text-decoration-none">
-                            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=60&w=800&h=600&auto=format&fit=crop" width="800" height="600" alt="Produção de Autoridade" loading="lazy">
-                            <div class="card-overlay">
-                                <div class="glass-header">
-                                    <h1 class="h3">Produção de Autoridade</h1>
-                                    <span class="view-more">Ver Projetos 
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
-                                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-
                 </div>
             </div>
-        </section>
 
+            <div class="solutions-viewport" id="solutionsViewport">
+                <div class="solutions-track" id="solutionsTrack">
 
-        <!-- Sessão Sobre nós -->
-        <section class="about-us pt-5">
-            <div class="container">
-                <div class="row align-items-center">
-                    
-                    <div class="col-lg-6 position-relative mb-5 mb-lg-0">
-                        <div class="image-stack">
-                            <div class="image-main">
-                                <img src="imagens/branding/faxada_da_empresa.webp" width="800" height="441" alt="Nosso ecossistema" class="img-fluid rounded-4 shadow-lg">
-                            </div>
-                            <div class="image-floating d-none d-md-block">
-                                <img src="imagens/branding/caderno_da_empresa.webp" width="500" height="279" alt="Foco no detalhe" class="img-fluid rounded-3 shadow">
+                    <!-- Painel 01 -->
+                    <article class="solution-panel">
+                        <div class="panel-media">
+                            <img
+                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=75&w=1000&auto=format&fit=crop"
+                                alt="Interface de Landing Page"
+                                loading="lazy"
+                            >
+                            <span class="panel-number">01</span>
+                        </div>
+                        <div class="panel-body">
+                            <span class="panel-tag">Web</span>
+                            <h3>Landing Pages & Sites</h3>
+                            <p>Páginas feitas para transformar cliques do Instagram e anúncios em mensagens no WhatsApp.</p>
+                            <ul class="panel-highlights">
+                                <li>Carregamento rápido no celular</li>
+                                <li>Código próprio, sem templates travados</li>
+                                <li>Google Analytics e mapa de calor instalados</li>
+                            </ul>
+                            <div class="panel-footer">
+                                <a href="#contact-diagnostic" class="panel-cta" data-select-service="Site/Landing Page">Orçar página</a>
+                                <a href="paginas/ecossistemas_digitais.html" class="panel-link">Ver projetos →</a>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="col-lg-6 ps-lg-5">
-                        <div class="about-content">
-                            <h2 class="display-5 fw-bold mb-4">
-                                Criatividade que <span class="text-outline">Converte</span>
-                            </h2>
-                            <p class="text-secondary-sev mb-4">
-                                Não somos apenas uma agência de marketing. Somos o parceiro estratégico de crescimento da sua empresa, focados em transformar visitantes em <strong>clientes reais</strong>.
-                            </p>
-                            <p class="text-muted mb-5">
-                                Traduzimos a complexidade do mundo digital e do comportamento humano em páginas, vídeos e campanhas que geram desejo imediato e previsibilidade financeira para o seu negócio.
-                            </p>
+                    <!-- Painel 02 -->
+                    <article class="solution-panel">
+                        <div class="panel-media">
+                            <img
+                                src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=75&w=1000&auto=format&fit=crop"
+                                alt="Atendimento com Inteligência Artificial"
+                                loading="lazy"
+                            >
+                            <span class="panel-number">02</span>
+                        </div>
+                        <div class="panel-body">
+                            <span class="panel-tag">Automação & IA</span>
+                            <h3>Atendimento com IA</h3>
+                            <p>Assistente na sua página ou link da bio que responde dúvidas sobre preços, horários e serviços na hora.</p>
+                            <ul class="panel-highlights">
+                                <li>Responde 24h com os dados reais da empresa</li>
+                                <li>Simulador de planos ou orçamento na tela</li>
+                                <li>Filtra curiosos antes de chamar no WhatsApp</li>
+                            </ul>
+                            <div class="panel-footer">
+                                <a href="#contact-diagnostic" class="panel-cta" data-select-service="Atendimento com IA">Orçar com IA</a>
+                                <a href="paginas/ecossistemas_digitais.html" class="panel-link">Ver projetos →</a>
+                            </div>
+                        </div>
+                    </article>
 
-                            <div class="social-links-about d-flex gap-3">
-                                <a href="https://www.instagram.com/sev.market_/" target="_blank" class="social-badge">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
-                                        <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                    <!-- Painel 03 -->
+                    <article class="solution-panel">
+                        <div class="panel-media">
+                            <img
+                                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=75&w=1000&auto=format&fit=crop"
+                                alt="Sistema web e painel administrativo"
+                                loading="lazy"
+                            >
+                            <span class="panel-number">03</span>
+                        </div>
+                        <div class="panel-body">
+                            <span class="panel-tag">Desenvolvimento</span>
+                            <h3>Sistemas Web & Painéis</h3>
+                            <p>Sistemas internos e portais de cliente para substituir planilhas e centralizar sua operação.</p>
+                            <ul class="panel-highlights">
+                                <li>Controle de clientes, pedidos ou agendamentos</li>
+                                <li>Acesso seguro no computador e celular</li>
+                                <li>Integrado ao fluxo que você já usa</li>
+                            </ul>
+                            <div class="panel-footer">
+                                <a href="#contact-diagnostic" class="panel-cta" data-select-service="Sistema Web">Orçar sistema</a>
+                                <a href="paginas/ecossistemas_digitais.html" class="panel-link">Ver projetos →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Painel 04 -->
+                    <article class="solution-panel solution-panel--cta">
+                        <div class="panel-body">
+                            <span class="panel-tag">Sob medida</span>
+                            <h3>Projeto específico?</h3>
+                            <p>Envie o que sua empresa precisa no WhatsApp para receber escopo, prazo e valor.</p>
+                            <div class="panel-footer">
+                                <a href="#contact-diagnostic" class="btn-primary-sev">
+                                    Pedir orçamento
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
                                     </svg>
-                                    <span>Veja nossa vitrine</span>
                                 </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
                 </div>
             </div>
+
+            <p class="mobile-swipe-hint">Deslize para o lado →</p>
         </section>
 
+        <!-- BLOCO CLARO ARQUITETÔNICO -->
+        <div class="light-canvas">
 
-        <!-- Sessão de contato -->
-        <section id="contact-diagnostic" class="contact-diagnostic">
-            <div class="container-diagnostic">
-                <div class="row g-5">
-            
-                    <div class="col-lg-5 offset-xxl-1 col-xxl-5">
-                        <h1 class="h2 display-5 fw-bold mb-4">Esteja Pronto para <span class="text-primary">Liderar o seu Mercado</span></h1>
-                        <p class="text-secondary-sev mb-4">
-                            Tratamos cada negócio como único. Compartilhe o seu momento atual e vamos agendar uma Sessão Estratégica para mapear as oportunidades ocultas de lucro da sua marca.
+            <!-- 3. PROVA SOCIAL -->
+            <section class="clients-strip" aria-label="Clientes atendidos">
+                <div class="container">
+                    <p class="strip-label">Clientes atendidos</p>
+
+                    <div class="clients-grid">
+                        <!-- Cliente 1 -->
+                        <div class="client-item" style="--i: 0;">
+                            <div class="client-trigger" tabindex="0">
+                                <img src="imagens/logo_clientes/decodificando.webp" data-target="deco" width="120" height="65" alt="Decodificando Códigos">
+                            </div>
+                            <div class="client-tooltip" role="tooltip">
+                                <strong>Decodificando Códigos</strong>
+                                <p>Identidade digital e estrutura de páginas voltada para captação de alunos e distribuição de conteúdo técnico.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cliente 2 -->
+                        <div class="client-item" style="--i: 1;">
+                            <a href="https://sevdesign.github.io/LinkPage-PsiSandyBraga/" target="_blank" rel="noopener noreferrer" class="client-trigger">
+                                <img src="imagens/logo_clientes/psi_sandy.webp" data-target="psi" width="120" height="74" alt="Psicóloga Sandy Braga">
+                            </a>
+                            <div class="client-tooltip" role="tooltip">
+                                <strong>Psi. Sandy Braga</strong>
+                                <p>Página de links personalizada focada em agendamento rápido de consultas direto no WhatsApp.</p>
+                                <span class="tooltip-hint">Clique na logo para ver o projeto ↗</span>
+                            </div>
+                        </div>
+
+                        <!-- Cliente 3 -->
+                        <div class="client-item" style="--i: 2;">
+                            <a href="https://sevdesign.github.io/AragaoNutri/" target="_blank" rel="noopener noreferrer" class="client-trigger">
+                                <img src="imagens/logo_clientes/arthur_nutri.webp" data-target="nutri" width="100" height="100" alt="Arthur Aragão Nutricionista">
+                            </a>
+                            <div class="client-tooltip" role="tooltip">
+                                <strong>Arthur Aragão Nutri</strong>
+                                <p>Landing page de apresentação de planos nutricionais com direcionamento estratégico para atendimento.</p>
+                                <span class="tooltip-hint">Clique na logo para ver o projeto ↗</span>
+                            </div>
+                        </div>
+
+                        <!-- Cliente 4 -->
+                        <div class="client-item" style="--i: 3;">
+                            <a href="https://sevdesign.github.io/Monte-Castelo-Links/" target="_blank" rel="noopener noreferrer" class="client-trigger">
+                                <img src="imagens/logo_clientes/buffet_castelo.webp" data-target="kids" width="100" height="138" alt="Buffet Monte Castelo Kids">
+                            </a>
+                            <div class="client-tooltip" role="tooltip">
+                                <strong>Buffet Monte Castelo Kids</strong>
+                                <p>Hub digital interativo para apresentação de pacotes de festas e solicitação de orçamentos.</p>
+                                <span class="tooltip-hint">Clique na logo para ver o projeto ↗</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. SERVIÇOS ADICIONAIS -->
+            <section class="complementary-services" id="complementares">
+                <div class="container">
+                    <div class="comp-header">
+                        <span class="section-tag">Serviços adicionais</span>
+                        <h2>Marca e audiovisual</h2>
+                        <p>Disponível como complemento para projetos digitais.</p>
+                    </div>
+
+                    <div class="comp-grid">
+                        <a href="paginas/performace_de_marca.html" class="comp-card">
+                            <div class="comp-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <polyline points="16 11 18 13 22 9"/>
+                                </svg>
+                            </div>
+                            <div class="comp-info">
+                                <h3>Identidade Visual</h3>
+                                <p>Ajuste de marca e peças visuais alinhadas ao novo site.</p>
+                            </div>
+                            <span class="comp-arrow" aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="paginas/producao_de_autoridade.html" class="comp-card">
+                            <div class="comp-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/>
+                                    <rect x="2" y="6" width="14" height="12" rx="2"/>
+                                </svg>
+                            </div>
+                            <div class="comp-info">
+                                <h3>Vídeos Comerciais</h3>
+                                <p>Captação e edição pontual para anúncios e páginas.</p>
+                            </div>
+                            <span class="comp-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. ORÇAMENTO & CONTATO -->
+            <section id="contact-diagnostic" class="contact-diagnostic">
+                <div class="container contact-grid">
+
+                    <div class="contact-copy">
+                        <span class="section-tag">Orçamento</span>
+                        <h2>Fale sobre o seu projeto</h2>
+                        <p>
+                            Preencha os campos ao lado. Ao enviar, a mensagem já abre formatada no nosso WhatsApp.
                         </p>
-                        
-                        <div class="d-flex align-items-center gap-3 mb-4">
-                            <div class="icon-box bg-white shadow-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-whatsapp text-success" viewBox="0 0 16 16">
-                                    <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h2 class="h6 mb-1 fw-bold">Atendimento Prioritário</h2>
-                                <p class="text-decoration-none text-muted">Fale diretamente conosco</p>
-                            </div>
-                        </div>
 
-                        <div class="d-flex align-items-center gap-3 mb-4">
-                            <div class="icon-box bg-white shadow-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-instagram color-instagram" viewBox="0 0 16 16">
-                                    <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
-                                </svg>
-                            </div>
-                            <div> 
-                                <h2 class="h6 mb-1 fw-bold">Contato Comercial</h2>
-                                <p class="text-decoration-none text-muted">@sev.market_</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-7 col-xxl-6 d-flex justify-content-center">
-                        <div class="briefing-card bg-white p-4 p-md-5 rounded-4">
-                            <form id="mainForm">
-                                <div class="row g-3">
-                                    
-                                    <div class="col-md-12">
-                                        <label class="form-label fw-bold">Como podemos te chamar? *</label>
-                                        <input type="text" name="nome" class="form-control" placeholder="Seu nome" required>
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label class="form-label fw-bold">Outro Contato</label>
-                                        <input type="tel" name="contato" class="form-control" placeholder="Opcional">
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label class="form-label fw-bold">Seu Nicho de Atuação *</label>
-                                        <input type="text" name="nicho" class="form-control" placeholder="Ex: Clínica Médica" required>
-                                    </div>
-
-                                    <div class="col-md-12">
-                                        <label class="form-label fw-bold">Qual o seu Instagram ou Site atual?</label>
-                                        <input type="text" name="instaSite" class="form-control" placeholder="@seu.instagram ou www.seusite.com.br">
-                                    </div>
-
-                                    <div class="col-md-12 mt-3">
-                                        <label class="form-label fw-bold">O que sua empresa mais precisa hoje?</label>
-                                        <div class="d-flex flex-wrap gap-2">
-                                            <input type="checkbox" class="btn-check" name="necessidades" value="Site/Landing Page" id="web" autocomplete="off">
-                                            <label class="btn btn-outline-secondary btn-sm rounded-pill" for="web">Site/Landing Page</label>
-                                            
-                                            <input type="checkbox" class="btn-check" name="necessidades" value="Produção Audiovisual" id="audiovisual" autocomplete="off">
-                                            <label class="btn btn-outline-secondary btn-sm rounded-pill" for="audiovisual">Produção Audiovisual</label>
-                                            
-                                            <input type="checkbox" class="btn-check" name="necessidades" value="Tráfego Pago" id="trafego" autocomplete="off">
-                                            <label class="btn btn-outline-secondary btn-sm rounded-pill" for="trafego">Tráfego Pago</label>
-
-                                            <input type="checkbox" class="btn-check" name="necessidades" value="Posicionamento/Branding" id="branding" autocomplete="off">
-                                            <label class="btn btn-outline-secondary btn-sm rounded-pill" for="branding">Posicionamento/Branding</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-12 mt-4">
-                                        <button type="submit" class="btn btn-primary w-100 fw-bold rounded-pill shadow-sm">
-                                            Solicitar Sessão Estratégica 
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right ms-2" viewBox="0 0 16 16">
-                                                <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
-                                            </svg>
-                                        </button>
-                                        <div class="text-center mt-2">
-                                            <small class="text-muted">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-lock-fill" viewBox="0 0 16 16">
-                                                    <path fill-rule="evenodd" d="M8 0a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 13.5v-5a2.5 2.5 0 0 1 2-2.45V4a4 4 0 0 1 4-4m0 1a3 3 0 0 0-3 3v2h6V4a3 3 0 0 0-3-3"/>
-                                                </svg> 
-                                                Seus dados estão seguros conosco.
-                                            </small>
-                                        </div>
-                                    </div>
-                                    
+                        <div class="direct-channels">
+                            <a href="https://wa.me/558894654939?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SevMarket%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="channel-card">
+                                <span class="channel-icon whatsapp">
+                                    <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                        <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>WhatsApp</strong>
+                                    <span>Atendimento comercial direto</span>
                                 </div>
-                            </form>
+                            </a>
+
+                            <a href="https://www.instagram.com/sev.market_/" target="_blank" rel="noopener noreferrer" class="channel-card">
+                                <span class="channel-icon instagram">
+                                    <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                        <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>Instagram</strong>
+                                    <span>@sev.market_</span>
+                                </div>
+                            </a>
                         </div>
                     </div>
 
-                    <!-- fazer uma linha aqui -->
+                    <div class="briefing-card">
+                        <form id="mainForm" novalidate>
+                            <div class="form-grid">
+                                <div class="field-group full">
+                                    <label for="nome">Seu nome *</label>
+                                    <input id="nome" type="text" name="nome" placeholder="Ex: João Silva" required>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="nicho">Seu segmento *</label>
+                                    <input id="nicho" type="text" name="nicho" placeholder="Ex: Academia, Clínica, Loja" required>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="instaSite">Instagram ou Site</label>
+                                    <input id="instaSite" type="text" name="instaSite" placeholder="@suaempresa">
+                                </div>
+
+                                <div class="field-group full">
+                                    <span class="chips-label">Serviço desejado</span>
+                                    <div class="chips-group">
+                                        <input type="checkbox" name="necessidades" value="Site/Landing Page" id="web">
+                                        <label for="web">Landing Page / Site</label>
+
+                                        <input type="checkbox" name="necessidades" value="Atendimento com IA" id="ia">
+                                        <label for="ia">Atendimento com IA</label>
+
+                                        <input type="checkbox" name="necessidades" value="Sistema Web" id="sistema">
+                                        <label for="sistema">Sistema Web</label>
+
+                                        <input type="checkbox" name="necessidades" value="Marca / Audiovisual" id="marca">
+                                        <label for="marca">Marca / Audiovisual</label>
+                                    </div>
+                                </div>
+
+                                <div class="field-group full">
+                                    <button type="submit" class="btn-submit">
+                                        Enviar no WhatsApp
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
+                                        </svg>
+                                    </button>
+                                    <p class="form-note">Envio direto para o WhatsApp comercial.</p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
                 </div>
-            </div>
-        </section>
+            </section>
 
+            <!-- 6. FAQ -->
+            <section class="faq-section" id="faq">
+                <div class="container faq-container">
+                    <div class="faq-header">
+                        <span class="section-tag">Dúvidas frequentes</span>
+                        <h2>Perguntas diretas</h2>
+                    </div>
 
-        <div class="division">
-            <hr class="line">
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>Qual o prazo de entrega?</summary>
+                            <p>Landing pages e links com IA são entregues entre 5 e 10 dias úteis após o alinhamento. Sistemas web têm prazo fechado por etapas.</p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>O site é feito do zero ou em template pronto?</summary>
+                            <p>Código próprio sob medida. Isso garante carregamento rápido no celular, layout exclusivo e integração limpa com WhatsApp e ferramentas de métricas.</p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>Como funciona o atendimento com IA?</summary>
+                            <p>Configuramos o assistente com os preços, horários e regras da sua empresa. Ele responde o visitante na página e encaminha para o seu WhatsApp quem já quer fechar ou agendar.</p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>Vocês cuidam de domínio, hospedagem e suporte?</summary>
+                            <p>Sim. Entregamos tudo publicado no seu domínio com certificado SSL e opção de manutenção mensal para atualizações.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
         </div>
-
-
-        <!-- Sessão FAQ - Perguntas Frequentes -->
-        <section class="faq-section">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-8">
-                        
-                        <div class="text-center mb-5">
-                            <h2 class="display-5 fw-bold">Dúvidas <span class="text-primary">Comuns</span></h2>
-                            <p class="text-secondary-sev">Tudo o que você precisa saber para dar o próximo passo com segurança.</p>
-                        </div>
-
-                        <div class="accordion accordion-flush" id="accordionFAQ">
-                            
-                            <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                        Qual a diferença entre um site comum e as Landing Pages que vocês criam?
-                                    </button>
-                                </h2>
-                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
-                                    <div class="accordion-body text-secondary-sev">
-                                        Sites tradicionais geralmente funcionam como panfletos digitais: são bonitos, mas não convertem. Nós desenvolvemos <strong>ecossistemas de vendas</strong>. Nossas páginas são projetadas com base em UX Design e neurociência, focadas em guiar o visitante por um funil visual até a ação de compra ou agendamento. É a diferença entre ter um cartão de visitas e um vendedor trabalhando 24 horas por dia.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                        Vocês fazem apenas a edição dos vídeos ou cuidam da estratégia do Instagram?
-                                    </button>
-                                </h2>
-                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
-                                    <div class="accordion-body text-secondary-sev">
-                                        Nós cuidamos do processo de ponta a ponta. Não somos apenas uma produtora de vídeos ou uma agência de "postagens". Unimos a criação de <strong>roteiros estratégicos</strong>, captação com estética cinematográfica e distribuição inteligente no seu Instagram. O objetivo não é apenas ter um feed bonito, mas criar conteúdos de alta autoridade que gerem desejo real pelo seu serviço.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
-                                        Por que contratar a agência completa em vez de profissionais separados?
-                                    </button>
-                                </h2>
-                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
-                                    <div class="accordion-body text-secondary-sev">
-                                        Quando você contrata um gestor de tráfego, um videomaker e um programador separados, sua comunicação fica fragmentada e os resultados não se conectam. Nós operamos como um <strong>Ecossistema Digital Unificado</strong>. O estrategista de anúncios trabalha lado a lado com quem dirige seu vídeo e programa sua Landing Page. Isso garante uma Identidade de Autoridade coesa desde o primeiro anúncio até o momento da venda.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
-                                        Meu tempo é escasso. Quanto vou precisar me envolver no processo?
-                                    </button>
-                                </h2>
-                                <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
-                                    <div class="accordion-body text-secondary-sev">
-                                        Nós entendemos que o seu papel é focar em fechar negócios, não em virar um especialista em marketing. Nosso processo de <strong>onboarding e briefing</strong> é cirúrgico. Extraímos a inteligência do seu mercado em reuniões objetivas de alinhamento e nossa equipe assume 100% da execução técnica e criativa: da roteirização e captação visual até a programação das páginas.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        
-        <!-- Baixe mosso guia -->
-
-        <!--section id="ebook-download" class="lead-magnet py-5 shadow-sm">
-            <div class="container bg-dark rounded-5 p-4 p-md-5 position-relative overflow-hidden">
-                <div class="bg-gradient-decoration"></div>
-
-                <div class="row align-items-center g-5">
-                    <div class="col-lg-5 text-center position-relative">
-                        <div class="ebook-mockup">
-                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=60&w=1974&auto=format&fit=crop" alt="Capa do E-book" class="img-fluid shadow-lg rounded-3">
-                            <span class="badge bg-primary position-absolute top-0 start-0 translate-middle p-3 rounded-circle shadow">GRÁTIS</span>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-7 text-white">
-                        <div class="magnet-content">
-                            <h2 class="display-5 fw-bold mb-3">Domine o seu <span class="text-primary">Posicionamento</span></h2>
-                            <p class="lead opacity-75 mb-4">
-                                Baixe o guia prático que ensina como empresas comuns se tornam referências imbatíveis no mercado digital.
-                            </p>
-                            
-                            <ul class="list-unstyled mb-4">
-                                <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i> Estratégias de diferenciação de marca</li>
-                                <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i> Como atrair o cliente certo pelo conteúdo</li>
-                                <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i> O passo a passo para autoridade instantânea</li>
-                            </ul>
-
-                            <form id="ebookForm" class="row g-2">
-                                <div class="col-md-5">
-                                    <input type="text" class="form-control form-control-lg border-0" placeholder="Seu melhor e-mail" required>
-                                </div>
-                                <div class="col-md-4">
-                                    <input type="tel" class="form-control form-control-lg border-0" placeholder="WhatsApp" required>
-                                </div>
-                                <div class="col-md-3">
-                                    <button type="none" class="btn btn-primary btn-lg w-100 fw-bold">Baixar <i class="bi bi-download ms-1"></i></button>
-                                </div>
-                            </form>
-                            <small class="d-block mt-3 opacity-50">Respeitamos sua privacidade. Seus dados estão seguros conosco.</small>
-
-                            <script>
-                                document.getElementById('ebookForm').addEventListener('submit', function(e) {
-                                    e.preventDefault();
-                                    alert('Site em desenvolvimento, logo teremos o e-book disponível!');
-                                });
-                            </script>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section-->
-
-        <!-- Rodapé -->
-        <!--
-            Uma sessão contento o rodapé do site
-
-            atribuir link das figuras svg: <a href="https://storyset.com/marketing">Marketing illustrations by Storyset</a>
-        -->
     </main>
 
-    <!-- Scripts (JS, lenis, Tailwind, Bootstrap) -->
-    <script src="assets/script_hero.js" type="module"></script>
-    <script src="assets/script_forms.js" type="module"></script>
+    <!-- 7. RODAPÉ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#start" class="brand-logo">
+                    <span class="brand-dot"></span>
+                    Sev<strong>Market</strong>
+                </a>
+                <p>Desenvolvimento web, atendimento com IA e sistemas sob medida.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#solucoes">Soluções</a>
+                <a href="paginas/ecossistemas_digitais.html">Projetos Web</a>
+                <a href="#contact-diagnostic">Orçamento</a>
+                <a href="https://www.instagram.com/sev.market_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <small>© 2026 SevMarket. Todos os direitos reservados.</small>
+        </div>
+    </footer>
+
+    <!-- Dependências (Lenis + GSAP ScrollTrigger) -->
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+
+    <!-- Scripts do projeto -->
     <script src="assets/script_scroll.js" type="module"></script>
     <script src="assets/script_slider.js" type="module"></script>
-    <script src="assets/script_splashscreen.js" type="module"></script>
-    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous" defer></script>
+    <script src="assets/script_forms.js" type="module"></script>
 </body>
 </html>
