@@ -1,0 +1,563 @@
+@use '../abstracts' as *;
+
+// Widget do Agente de IA (markup injetado por assets/js/components/ai-agent.js)
+
+$ai-z: 1000;
+$ai-gap: 1.25rem;
+$ai-launcher-size: 3.5rem;
+$ai-offset-right: calc(#{$ai-gap} + env(safe-area-inset-right));
+$ai-offset-bottom: calc(#{$ai-gap} + env(safe-area-inset-bottom));
+$ai-above-launcher: calc(#{$ai-gap} + #{$ai-launcher-size} + 0.75rem + env(safe-area-inset-bottom));
+$ai-fade-out: opacity $transition, transform $transition, visibility 0s linear 0.28s;
+
+// Scroll da página travado enquanto o chat está aberto no mobile (top definido via JS)
+html.ai-agent-locked {
+  overflow: hidden;
+}
+
+html.ai-agent-locked body {
+  position: fixed;
+  top: var(--ai-agent-lock-top, 0);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+// A raiz não gera caixa (no links/ o body é flex); filhos são position: fixed
+.ai-agent {
+  display: contents;
+  font-family: $font-body;
+  color: $text-on-dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ai-agent__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ai-agent__icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: $text-on-dark-muted;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color $transition, background $transition;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  &:hover {
+    color: $text-on-dark;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-blue-light;
+    outline-offset: 2px;
+  }
+}
+
+// ==========================================================================
+// BOTÃO FLUTUANTE
+// ==========================================================================
+.ai-agent__launcher {
+  position: fixed;
+  right: $ai-offset-right;
+  bottom: $ai-offset-bottom;
+  z-index: $ai-z;
+  display: grid;
+  place-items: center;
+  width: $ai-launcher-size;
+  height: $ai-launcher-size;
+  padding: 0;
+  color: $text-on-dark;
+  background: linear-gradient(135deg, $brand-blue-vivid, $brand-blue-mid);
+  border: 1px solid $border-card-dark-blue;
+  border-radius: 50%;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform $transition, box-shadow $transition, opacity $transition, visibility 0s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), 0 0 24px $brand-glow;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-blue-light;
+    outline-offset: 3px;
+  }
+}
+
+.ai-agent__launcher-icon {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  transition: opacity $transition, transform $transition;
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  &--close {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+}
+
+.ai-agent.is-open {
+  .ai-agent__launcher-icon--chat {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+  }
+
+  .ai-agent__launcher-icon--close {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ==========================================================================
+// TEASER
+// ==========================================================================
+.ai-agent__teaser {
+  position: fixed;
+  right: $ai-offset-right;
+  bottom: $ai-above-launcher;
+  z-index: $ai-z;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  max-width: min(17rem, calc(100vw - 2.5rem));
+  padding: 0.75rem 0.5rem 0.75rem 1rem;
+  background: $bg-dark-card;
+  border: 1px solid $border-card-dark-blue;
+  border-radius: $radius-md $radius-md 0.35rem $radius-md;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: $ai-fade-out;
+}
+
+.ai-agent.has-teaser .ai-agent__teaser {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.ai-agent__teaser-text {
+  padding: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  color: $text-on-dark;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $brand-blue-light;
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+  }
+}
+
+.ai-agent__teaser-close {
+  width: 1.5rem;
+  height: 1.5rem;
+
+  svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+}
+
+// ==========================================================================
+// JANELA DO CHAT
+// ==========================================================================
+.ai-agent__window {
+  position: fixed;
+  right: $ai-offset-right;
+  bottom: $ai-above-launcher;
+  z-index: $ai-z + 1;
+  display: flex;
+  flex-direction: column;
+  width: min(23.75rem, calc(100vw - 2.5rem));
+  height: min(37.5rem, calc(100vh - 8rem));
+  height: min(37.5rem, calc(100dvh - 8rem));
+  overflow: hidden;
+  background: $bg-dark;
+  border: 1px solid $border-dark;
+  border-radius: $radius-lg;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.98);
+  transform-origin: bottom right;
+  transition: $ai-fade-out;
+
+  // Recebe foco programático (tabindex="-1")
+  &:focus {
+    outline: none;
+  }
+}
+
+.ai-agent.is-open .ai-agent__window {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.ai-agent__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 0.75rem 0.875rem 1rem;
+  background: linear-gradient(135deg, rgba($brand-blue-vivid, 0.22), rgba($bg-dark-card, 0.9));
+  border-bottom: 1px solid $border-dark;
+}
+
+.ai-agent__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: $bg-white;
+  border-radius: 50%;
+
+  img {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+.ai-agent__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-agent__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: $text-on-dark;
+}
+
+.ai-agent__status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: $text-on-dark-muted;
+
+  &[data-state='busy'] .ai-agent__status-dot {
+    background: $brand-blue-light;
+    box-shadow: 0 0 0 3px rgba($brand-blue-light, 0.2);
+    animation: ai-agent-pulse 1.2s ease-in-out infinite;
+  }
+}
+
+.ai-agent__status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: $status-online;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba($status-online, 0.18);
+}
+
+// ==========================================================================
+// MENSAGENS
+// ==========================================================================
+.ai-agent__messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.ai-agent__msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 85%;
+
+  &--user {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+}
+
+.ai-agent__bubble {
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  border-radius: $radius-md;
+
+  .ai-agent__msg--bot & {
+    color: $text-on-dark;
+    background: $bg-dark-card;
+    border: 1px solid $border-dark;
+    border-top-left-radius: 0.35rem;
+  }
+
+  .ai-agent__msg--user & {
+    color: $text-on-dark;
+    background: $brand-blue-vivid;
+    border-top-right-radius: 0.35rem;
+  }
+
+  .ai-agent__msg--typing & {
+    display: inline-flex;
+    gap: 0.3rem;
+    padding: 0.85rem 0.95rem;
+  }
+}
+
+.ai-agent__dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  background: $text-on-dark-muted;
+  border-radius: 50%;
+  animation: ai-agent-typing 1.2s ease-in-out infinite;
+
+  &:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+.ai-agent__action {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.05rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $text-on-dark;
+  background: linear-gradient(135deg, $brand-blue-vivid, $brand-blue-mid);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba($brand-blue-mid, 0.35);
+  transition: transform $transition, box-shadow $transition;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba($brand-blue-mid, 0.45);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-blue-light;
+    outline-offset: 3px;
+  }
+}
+
+// Quick replies
+.ai-agent__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ai-agent__chip {
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $brand-blue-light;
+  background: rgba($brand-blue-mid, 0.08);
+  border: 1px solid $border-card-dark-blue;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color $transition, background $transition, border-color $transition;
+
+  &:hover {
+    color: $text-on-dark;
+    background: rgba($brand-blue-mid, 0.22);
+    border-color: $brand-blue-mid;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-blue-light;
+    outline-offset: 2px;
+  }
+}
+
+// ==========================================================================
+// CAMPO DE ENVIO
+// ==========================================================================
+.ai-agent__composer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: $bg-dark-card;
+  border-top: 1px solid $border-dark;
+}
+
+.ai-agent__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-size: 1rem; // >= 16px evita o zoom automático do iOS ao focar
+  color: $text-on-dark;
+  background: $bg-dark;
+  border: 1px solid $border-dark;
+  border-radius: 999px;
+  transition: border-color $transition, box-shadow $transition;
+
+  &::placeholder {
+    color: rgba($text-on-dark-muted, 0.6);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $brand-blue-mid;
+    box-shadow: 0 0 0 3px rgba($brand-blue-mid, 0.25);
+  }
+}
+
+.ai-agent__send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: $text-on-dark;
+  background: $brand-blue-vivid;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background $transition, opacity $transition;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  &:hover {
+    background: $brand-blue-mid;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-blue-light;
+    outline-offset: 2px;
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ==========================================================================
+// MOBILE (<= 768px): tela cheia acompanhando o teclado virtual
+// ==========================================================================
+@include mobile($bp-small) {
+  .ai-agent__window {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    height: var(--ai-agent-vvh, 100dvh);
+    border: 0;
+    border-radius: 0;
+    // Sem transição de transform: acompanha o visualViewport sem atraso
+    transform: translateY(var(--ai-agent-vvt, 0px));
+    transition: opacity $transition, visibility 0s linear 0.28s;
+  }
+
+  .ai-agent.is-open .ai-agent__window {
+    transform: translateY(var(--ai-agent-vvt, 0px));
+  }
+
+  .ai-agent__header {
+    padding-top: calc(0.875rem + env(safe-area-inset-top));
+  }
+
+  .ai-agent__composer {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
+  .ai-agent__msg {
+    max-width: 88%;
+  }
+
+  .ai-agent.is-open .ai-agent__launcher {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+// ==========================================================================
+// ANIMAÇÕES
+// ==========================================================================
+@keyframes ai-agent-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ai-agent-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-agent__launcher,
+  .ai-agent__launcher-icon,
+  .ai-agent__teaser,
+  .ai-agent__window,
+  .ai-agent__action,
+  .ai-agent__chip {
+    transition: none;
+  }
+
+  .ai-agent__dot,
+  .ai-agent__status[data-state='busy'] .ai-agent__status-dot {
+    animation: none;
+  }
+}

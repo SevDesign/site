@@ -33,5 +33,9 @@ $radius-lg: 1.5rem;
 $radius-md: 1rem;
 $transition: 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
 
+// Status
+$status-online: #22c55e;
+
 // Breakpoints
-$bp-mobile: 991px;
+$bp-mobile: 991px; // tablets e celulares
+$bp-small: 768px;  // celulares (widget de IA em tela cheia)

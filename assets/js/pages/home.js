@@ -1,6 +1,7 @@
 import { initHeaderOnScroll, initSmoothScroll, initAnchorLinks } from '../core/scroll.js';
 import { hydrateWaLinks } from '../components/whatsapp.js';
 import { initLeadForm } from '../components/lead-form.js';
+import { initAiAgent } from '../components/ai-agent.js';
 
 initHeaderOnScroll();
 const lenis = initSmoothScroll();
@@ -8,6 +9,7 @@ initShowcase();
 initAnchorLinks(lenis);
 hydrateWaLinks();
 initLeadForm();
+initAiAgent();
 
 // Vitrine horizontal travada (desktop) / swipe nativo (mobile)
 function initShowcase() {
