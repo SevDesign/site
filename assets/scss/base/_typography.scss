@@ -1,0 +1,19 @@
+@use '../abstracts' as *;
+
+// Tipografia
+
+h1, h2, h3 {
+  font-family: $font-display;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: $brand-blue-vivid;
+  margin-bottom: 0.6rem;
+}

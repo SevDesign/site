@@ -3,236 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Links oficiais da Agência. Solicite seu orçamento ou acesse nosso portfólio.">
-    <title>Links | Agência SevMarket</title>
-    <link rel="icon" type="image/svg+xml" href="../imagens/branding/icon.svg">
+    <meta name="description" content="Links oficiais da SevMarket: landing pages, atendimento com IA e sistemas web. Fale no WhatsApp ou solicite seu orçamento.">
+    <title>Links | SevMarket Soluções Digitais</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/img/branding/icon.svg">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQE2S23LQJ"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    <!-- Google Analytics (ID em assets/js/config.js) -->
+    <script type="module" src="../assets/js/analytics.js"></script>
 
-    gtag('config', 'G-HQE2S23LQJ');
-    </script>
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5 & Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <style>
-        /* ==========================================================================
-           VARIÁVEIS E BASE (IDENTIDADE PREMIUM)
-           ========================================================================== */
-        :root {
-            --bg-color: #0b1120;
-            --bg-glow: #1a2235;
-            --text-primary: #ffffff;
-            --text-muted: #a0aec0;
-            --accent-color: #4a7dd6; /* O azul que você usou no preloader */
-            --border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        body {
-            background: var(--bg-color);
-            background-image: radial-gradient(circle at top, var(--bg-glow), var(--bg-color) 70%);
-            color: var(--text-primary);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            /* Previne o bounce effect feio do iOS no scroll */
-            overscroll-behavior-y: none; 
-        }
-
-        .links-container {
-            width: 100%;
-            max-width: 480px; /* Largura ideal para simular tela de celular */
-            padding: 2rem 1.5rem;
-            margin: 0 auto;
-        }
-
-        /* ==========================================================================
-           COMPONENTES VISUAIS
-           ========================================================================== */
-        .profile-img {
-            width: 96px;
-            height: 96px;
-            object-fit: contain;
-            border-radius: 50%;
-            padding: 8px;
-            background: radial-gradient(circle, #ffffff, #242e3f);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-            margin-bottom: 1rem;
-        }
-
-        .agency-name {
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            margin-bottom: 0.25rem;
-        }
-
-        .agency-bio {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 2.5rem;
-            line-height: 1.5;
-        }
-
-        /* Os Botões / Links */
-        .link-card {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            padding: 1.25rem 1rem;
-            margin-bottom: 1rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: 0.5px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            backdrop-filter: blur(10px);
-        }
-
-        .link-card i {
-            position: absolute;
-            left: 1.5rem;
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            transition: color 0.3s ease;
-        }
-
-        /* Botão Destaque (WhatsApp) */
-        .link-card.highlight {
-            background: rgba(74, 125, 214, 0.1);
-            border-color: rgba(74, 125, 214, 0.4);
-            color: #fff;
-        }
-        
-        .link-card.highlight i {
-            color: var(--accent-color);
-        }
-
-        /* Efeitos de Hover */
-        .link-card:hover, .link-card:active {
-            background: rgba(255, 255, 255, 0.08);
-            transform: translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.3);
-            color: #fff;
-        }
-
-        .link-card.highlight:hover {
-            background: var(--accent-color);
-            box-shadow: 0 10px 25px rgba(74, 125, 214, 0.4);
-            border-color: var(--accent-color);
-        }
-
-        .link-card.highlight:hover i {
-            color: #fff;
-        }
-
-        /* Rodapé Redes Sociais */
-        .social-row {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
-
-        .social-link {
-            color: var(--text-muted);
-            font-size: 1.5rem;
-            transition: color 0.3s ease, transform 0.3s ease;
-        }
-
-        .social-link:hover {
-            color: var(--text-primary);
-            transform: scale(1.1);
-        }
-
-        /* ==========================================================================
-           ANIMAÇÕES DE ENTRADA (CASCATA)
-           ========================================================================== */
-        .animate-up {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes slideUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/links.css">
 </head>
 <body>
 
-    <main class="links-container text-center">
-        
+    <main class="links-container">
+
         <!-- Cabeçalho de Perfil -->
-        <header class="animate-up" style="animation-delay: 0.1s;">
-            <!-- Substitua pelo caminho real da sua logo -->
-            <img src="../imagens/branding/logo_preloader.webp" alt="Logo SevMarket" class="profile-img" width="96" height="96">
-            <h1 class="agency-name">Marketing e Acessoria</h1>
-            <p class="agency-bio">Sua imagem na tela dita o valor do seu contrato na mesa. Direção visual para marcas premium.</p>
+        <header class="animate-up delay-1">
+            <img src="../assets/img/branding/logo.webp" alt="Logo SevMarket" class="profile-img" width="96" height="96">
+            <h1 class="agency-name">SevMarket Soluções Digitais</h1>
+            <p class="agency-bio">Landing pages, atendimento automático com IA e sistemas web sob medida para o seu negócio vender mais.</p>
         </header>
 
         <nav>
-            <a href="https://wa.me/5588994654939?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20a%20produção%20de%20autoridade." target="_blank" rel="noopener noreferrer" class="link-card highlight animate-up track-click" style="animation-delay: 0.2s;">
-                <i class="bi bi-whatsapp"></i>
+            <a href="https://wa.me/5588994654939" data-wa="Olá! Vim pelo Instagram e quero saber mais sobre as soluções digitais da SevMarket." target="_blank" rel="noopener noreferrer" class="link-card highlight animate-up delay-2 track-click">
+                <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
                 Falar no WhatsApp
             </a>
 
-            <a href="../orcamento/index.html" class="link-card animate-up track-click" style="animation-delay: 0.3s;">
-                <i class="bi bi-file-earmark-text"></i>
-                Visualizar Orçamento
+            <a href="../index.html#contact-diagnostic" class="link-card animate-up delay-3 track-click">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                Solicitar Orçamento
             </a>
 
-            <a href="../index.html" class="link-card animate-up track-click" style="animation-delay: 0.4s;">
-                <i class="bi bi-globe"></i>
-                Acessar Site Completo
+            <a href="../index.html" class="link-card animate-up delay-4 track-click">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                Conhecer as Soluções
             </a>
-            
-            <a href="https://wa.me/5588994654939?text=Olá,%20gostaria%20de%20de%20solicitar%20uma%20consultoria%20gratuita." target="_blank" rel="noopener noreferrer" class="link-card animate-up track-click" style="animation-delay: 0.5s;">
-                <i class="bi bi-headset"></i>
+
+            <a href="https://wa.me/5588994654939" data-wa="Olá! Vim pelo Instagram e gostaria de uma consultoria gratuita sobre o meu projeto digital." target="_blank" rel="noopener noreferrer" class="link-card animate-up delay-5 track-click">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
                 Consultoria Gratuita
             </a>
         </nav>
 
-        <footer class="social-row animate-up" style="animation-delay: 0.6s;">
+        <footer class="social-row animate-up delay-6">
             <a href="https://www.instagram.com/sev.market_/" target="_blank" rel="noopener noreferrer" class="social-link track-click" aria-label="Instagram" title="sev.market_">
-                <i class="bi bi-instagram"></i>
+                <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
             </a>
             <a href="mailto:sevdesign7@gmail.com" class="social-link track-click" aria-label="E-mail" title="sevdesign7@gmail.com">
-                <i class="bi bi-envelope"></i>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             </a>
         </footer>
 
     </main>
 
-    <script>
-        document.querySelectorAll('.track-click').forEach(button => {
-            button.addEventListener('click', function() {
-                const buttonName = this.innerText.trim();
-                // Dispara a informação direto para o seu painel do Google
-                gtag('event', 'click_bio_link', {
-                    'link_name': buttonName,
-                    'link_url': this.href
-                });
-            });
-        });
-    </script>
+    <script src="../assets/js/pages/links.js" type="module"></script>
 </body>
 </html>

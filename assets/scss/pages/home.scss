@@ -1,0 +1,14 @@
+// Home (index.html) → assets/css/home.css
+@use '../base/reset';
+@use '../base/typography';
+@use '../base/layout';
+@use '../components/buttons';
+@use '../components/header';
+@use '../sections/hero';
+@use '../sections/showcase';
+@use '../sections/light-canvas';
+@use '../sections/clients';
+@use '../sections/complementary';
+@use '../components/contact';
+@use '../components/faq';
+@use '../components/footer';

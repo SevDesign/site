@@ -1,0 +1,111 @@
+@use '../abstracts' as *;
+
+// Home — Serviços adicionais
+
+.complementary-services {
+  background: linear-gradient(180deg, $bg-white 0%, $bg-offwhite 100%);
+  padding: 4.5rem 0;
+  border-bottom: 1px solid $border-section;
+
+  .comp-header {
+    max-width: 580px;
+    margin-bottom: 2.25rem;
+
+    h2 {
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 800;
+      color: $text-dark;
+      margin-bottom: 0.45rem;
+    }
+
+    p {
+      color: $text-dark-body;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+  }
+
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .comp-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    border-radius: $radius-md;
+    background: $bg-white;
+    border: 1.5px solid $border-card-blue;
+    box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.08);
+    transition: transform $transition, border-color $transition, box-shadow $transition;
+
+    &:hover {
+      transform: translateY(-3px);
+      border-color: $brand-blue-vivid;
+      box-shadow:
+        0 0 0 1px $brand-blue-vivid,
+        0 16px 32px -14px rgba(29, 78, 216, 0.25);
+
+      .comp-icon {
+        background: $brand-blue-vivid;
+        color: #fff;
+        border-color: $brand-blue-vivid;
+      }
+
+      .comp-arrow {
+        transform: translateX(5px);
+        color: $brand-blue-vivid;
+      }
+    }
+
+    .comp-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #eff5ff;
+      border: 1.5px solid rgba(47, 93, 176, 0.28);
+      color: $brand-blue-vivid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background $transition, color $transition, border-color $transition;
+    }
+
+    .comp-info {
+      h3 {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: $text-dark;
+        margin-bottom: 0.3rem;
+      }
+
+      p {
+        font-size: 0.9rem;
+        color: $text-dark-body;
+        line-height: 1.45;
+      }
+    }
+
+    .comp-arrow {
+      margin-left: auto;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: $brand-blue;
+      transition: transform $transition, color $transition;
+    }
+  }
+}
+
+@include mobile {
+  .complementary-services {
+    padding: 3.25rem 0;
+
+    .comp-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

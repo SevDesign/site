@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Acesso às Demonstrações | SevMarket</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/img/branding/icon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/demos.css">
+</head>
+<body>
+
+    <main class="demo-gate">
+        <h1 class="demo-gate__title">Acesse sua demonstração</h1>
+        <p class="demo-gate__text">Digite o código que você recebeu para visualizar a demonstração exclusiva.</p>
+
+        <form id="loginForm" class="demo-gate__form">
+            <label class="visually-hidden" for="proposalName">Código da demonstração</label>
+            <input type="text" id="proposalName" class="demo-gate__input" autocomplete="off" required>
+
+            <button type="submit" class="demo-gate__btn">Acessar demonstração</button>
+
+            <a href="../index.html#contact-diagnostic" class="demo-gate__btn demo-gate__btn--ghost">Solicitar orçamento</a>
+
+            <p id="errorMessage" class="demo-gate__error" hidden>Demonstração não encontrada. Verifique o código ou fale com a gente.</p>
+        </form>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+@use '../abstracts' as *;
+
+// Layout
+
+.container {
+  width: min(1240px, 90%);
+  margin-inline: auto;
+}

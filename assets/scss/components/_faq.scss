@@ -1,0 +1,100 @@
+@use '../abstracts' as *;
+
+// FAQ
+
+.faq-section {
+  background: $bg-white;
+  padding: 5rem 0 5.5rem;
+
+  .faq-container {
+    max-width: 820px;
+  }
+
+  .faq-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+
+    h2 {
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      font-weight: 800;
+      color: $text-dark;
+    }
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .faq-item {
+    border: 1.5px solid $border-card-blue;
+    border-radius: $radius-md;
+    background: $bg-offwhite;
+    transition: border-color $transition, background $transition, box-shadow $transition;
+
+    &:hover {
+      border-color: $brand-blue-vivid;
+      background: $bg-white;
+      box-shadow: 0 0 0 0.5px $brand-blue-vivid;
+    }
+
+    &[open] {
+      background: $bg-white;
+      border-color: $brand-blue-vivid;
+      box-shadow:
+        0 0 0 1px $brand-blue-vivid,
+        0 12px 24px -16px rgba(29, 78, 216, 0.28);
+
+      summary {
+        color: $brand-blue-vivid;
+
+        &::after {
+          transform: rotate(45deg);
+          color: $brand-blue-vivid;
+        }
+      }
+    }
+
+    summary {
+      list-style: none;
+      padding: 1.3rem 1.5rem;
+      font-family: $font-display;
+      font-size: 1rem;
+      font-weight: 700;
+      color: $text-dark;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: color $transition;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "+";
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $brand-blue;
+        transition: transform 0.25s ease, color 0.25s ease;
+        flex-shrink: 0;
+      }
+    }
+
+    p {
+      padding: 0 1.5rem 1.35rem;
+      color: $text-dark-body;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+  }
+}
+
+@include mobile {
+  .faq-section {
+    padding: 3.5rem 0 4rem;
+  }
+}

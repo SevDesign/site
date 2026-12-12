@@ -1,0 +1,54 @@
+@use '../abstracts' as *;
+
+// Botões globais
+
+.btn-primary-sev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, $brand-blue-mid, $brand-blue);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 28px -8px $brand-glow;
+  transition: transform $transition, box-shadow $transition, filter $transition;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -6px rgba(74, 125, 214, 0.6);
+    filter: brightness(1.08);
+  }
+}
+
+.btn-ghost-sev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.55rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: background $transition, border-color $transition, transform $transition;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+    transform: translateY(-2px);
+  }
+}
+
+.btn-header svg,
+.btn-primary-sev svg,
+.btn-submit svg {
+  stroke: currentColor;
+  stroke-width: 0.6;
+}

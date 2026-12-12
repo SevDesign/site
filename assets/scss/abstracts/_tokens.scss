@@ -1,0 +1,37 @@
+// Design tokens compartilhados (Home, subpáginas, links, demos)
+$brand-blue: #2f5db0;
+$brand-blue-vivid: #1d4ed8;
+$brand-blue-mid: #4a7dd6;
+$brand-blue-light: #60a5fa;
+$brand-glow: rgba(74, 125, 214, 0.38);
+
+// Zona escura (Hero, Vitrine, Rodapé)
+$bg-dark: #080c14;
+$bg-dark-card: #111a2c;
+$border-dark: rgba(148, 163, 184, 0.24);
+$border-card-dark-blue: rgba(96, 165, 250, 0.34);
+$text-on-dark: #f8fafc;
+$text-on-dark-muted: #cbd5e1;
+
+// Zona clara (tons próximos de branco + bordas azuis)
+$bg-white: #ffffff;
+$bg-offwhite: #f8fafd;
+$bg-ice-top: #f3f7fd;
+$bg-ice-bottom: #e8eff9;
+$bg-input: #f8fafc;
+
+$border-section: #dbe4f0;
+$border-card: #cbd5e1;
+$border-card-blue: rgba(47, 93, 176, 0.34);
+$text-dark: #0f172a;
+$text-dark-body: #334155;
+$text-dark-muted: #64748b;
+
+$font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+$font-body: 'Inter', system-ui, -apple-system, sans-serif;
+$radius-lg: 1.5rem;
+$radius-md: 1rem;
+$transition: 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+// Breakpoints
+$bp-mobile: 991px;

@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+// Home — Bloco claro
+
+.light-canvas {
+  position: relative;
+  z-index: 3;
+  background-color: $bg-white;
+  border-radius: 2.5rem;
+  overflow: hidden;
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+@include mobile {
+  .light-canvas {
+    border-radius: 1.75rem;
+  }
+}

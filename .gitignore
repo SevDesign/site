@@ -1,0 +1,12 @@
+# Dependências / ferramentas
+node_modules/
+
+# Source maps (CSS publicado é compilado com --no-source-map)
+*.css.map
+
+# Sistema / editor
+.DS_Store
+.vscode/
+
+# Config do Claude Code (não versionar)
+.claude/

@@ -1,0 +1,161 @@
+@use '../abstracts' as *;
+
+// Home — Hero
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 7rem 0 3.75rem;
+  background-color: $bg-dark;
+  overflow: hidden;
+
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 28%;
+    opacity: 1;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 12, 20, 0.92) 0%,
+        rgba(8, 12, 20, 0.64) 30%,
+        rgba(8, 12, 20, 0.1) 56%,
+        rgba(8, 12, 20, 0) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(8, 12, 20, 0.52) 0%,
+        rgba(8, 12, 20, 0) 26%,
+        rgba(8, 12, 20, 0.66) 80%,
+        $bg-dark 100%
+      );
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 460px;
+    margin-left: clamp(1.5rem, 4.5vw, 4.5rem);
+    color: $text-on-dark;
+    animation: fadeUp 0.7s ease-out both;
+
+    .hero-kicker {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(74, 125, 214, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #bfdbfe;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 2.9vw, 2.75rem);
+      font-weight: 800;
+      color: $text-on-dark;
+      margin-bottom: 0.9rem;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+
+      span {
+        color: $brand-blue-light;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.92rem, 1.05vw, 1rem);
+      line-height: 1.55;
+      color: rgba(241, 245, 249, 0.88);
+      max-width: 410px;
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    right: 4%;
+    bottom: 2.25rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    .scroll-line {
+      width: 1px;
+      height: 38px;
+      background: linear-gradient(180deg, $brand-blue-light, transparent);
+    }
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@include mobile {
+  .hero {
+    padding: 7rem 0 3.25rem;
+
+    .hero-bg-img {
+      object-position: center 25%;
+    }
+
+    &::after {
+      background: linear-gradient(
+        180deg,
+        rgba(8, 12, 20, 0.55) 0%,
+        rgba(8, 12, 20, 0.2) 38%,
+        rgba(8, 12, 20, 0.86) 76%,
+        $bg-dark 100%
+      );
+    }
+
+    .hero-content {
+      margin-inline: auto;
+      width: 90%;
+      max-width: 520px;
+    }
+
+    .hero-scroll-hint {
+      display: none;
+    }
+  }
+}

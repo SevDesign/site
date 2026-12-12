@@ -1,0 +1,276 @@
+@use '../abstracts' as *;
+
+// Orçamento & formulário (borda dinâmica)
+
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.contact-diagnostic {
+  position: relative;
+  padding: 5.25rem 0;
+  border-bottom: 1px solid $border-section;
+  background-color: $bg-ice-top;
+  background-image:
+    radial-gradient(rgba(47, 93, 176, 0.11) 1px, transparent 1px),
+    linear-gradient(180deg, $bg-ice-top 0%, $bg-ice-bottom 100%);
+  background-size: 24px 24px, 100% 100%;
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .contact-copy {
+    h2 {
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      font-weight: 800;
+      color: $text-dark;
+      margin-bottom: 0.85rem;
+    }
+
+    p {
+      color: $text-dark-body;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin-bottom: 2rem;
+    }
+  }
+
+  .direct-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+
+    .channel-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: $bg-white;
+      border: 1.5px solid $border-card-blue;
+      border-radius: $radius-md;
+      box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.1);
+      transition: border-color $transition, transform $transition, box-shadow $transition;
+
+      &:hover {
+        border-color: $brand-blue-vivid;
+        transform: translateX(4px);
+        box-shadow:
+          0 0 0 1px $brand-blue-vivid,
+          0 12px 24px -12px rgba(29, 78, 216, 0.22);
+      }
+
+      .channel-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        &.whatsapp {
+          background: #dcfce7;
+          border: 1.5px solid #86efac;
+          color: #15803d;
+        }
+
+        &.instagram {
+          background: #fce7f3;
+          border: 1.5px solid #f9a8d4;
+          color: #be185d;
+        }
+      }
+
+      strong {
+        display: block;
+        font-size: 0.95rem;
+        color: $text-dark;
+      }
+
+      span {
+        font-size: 0.85rem;
+        color: $text-dark-body;
+      }
+    }
+  }
+
+  .briefing-card {
+    padding: 2.5rem;
+    border-radius: $radius-lg;
+    border: 2px solid transparent;
+    background:
+      linear-gradient($bg-white, $bg-white) padding-box,
+      conic-gradient(
+        from var(--border-angle),
+        rgba(47, 93, 176, 0.28) 0deg,
+        rgba(47, 93, 176, 0.28) 250deg,
+        $brand-blue-vivid 315deg,
+        $brand-blue-light 340deg,
+        rgba(47, 93, 176, 0.28) 360deg
+      ) border-box;
+    animation: spinBorder 6s linear infinite;
+    box-shadow: 0 20px 46px -22px rgba(15, 23, 42, 0.2);
+    transition: box-shadow $transition;
+
+    &:hover,
+    &:focus-within {
+      animation-duration: 3.5s;
+      box-shadow:
+        0 0 0 1px rgba(29, 78, 216, 0.35),
+        0 24px 52px -20px rgba(29, 78, 216, 0.28);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+
+      &.full {
+        grid-column: 1 / -1;
+      }
+
+      label,
+      .chips-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: $text-dark;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border-radius: 0.75rem;
+        border: 1px solid $border-card;
+        background: $bg-input;
+        font-family: $font-body;
+        font-size: 0.95rem;
+        color: $text-dark;
+        transition: border-color $transition, background $transition, box-shadow $transition;
+
+        &::placeholder {
+          color: $text-dark-muted;
+        }
+
+        &:focus {
+          outline: none;
+          border-color: $brand-blue-vivid;
+          background: $bg-white;
+          box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+        }
+
+        &.input-error {
+          border-color: #dc2626;
+        }
+      }
+    }
+
+    .chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.2rem;
+
+      input[type="checkbox"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+
+        &:checked + label {
+          background: $brand-blue-vivid;
+          color: #fff;
+          border-color: $brand-blue-vivid;
+          box-shadow: 0 6px 14px -6px rgba(29, 78, 216, 0.5);
+        }
+      }
+
+      label {
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        border: 1px solid $border-card;
+        background: $bg-input;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: $text-dark-body;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s ease;
+
+        &:hover {
+          border-color: $brand-blue-vivid;
+          color: $brand-blue-vivid;
+          background: #eff5ff;
+        }
+      }
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 1rem 1.5rem;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, $brand-blue-mid, $brand-blue-vivid);
+      color: #fff;
+      font-family: $font-display;
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -10px rgba(29, 78, 216, 0.55);
+      transition: transform $transition, box-shadow $transition, filter $transition;
+
+      &:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+        box-shadow: 0 16px 30px -8px rgba(29, 78, 216, 0.65);
+      }
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: $text-dark-muted;
+      margin-top: 0.55rem;
+    }
+  }
+}
+
+@keyframes spinBorder {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+@include mobile {
+  .contact-diagnostic {
+    padding: 3.75rem 0;
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+
+    .briefing-card {
+      padding: 1.75rem;
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}

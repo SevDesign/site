@@ -6,14 +6,8 @@
     <meta name="description" content="SevMarket — Desenvolvimento de landing pages, atendimento automático com IA e sistemas web sob medida.">
     <title>SevMarket | Soluções Digitais</title>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQE2S23LQJ"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-HQE2S23LQJ');
-    </script>
+    <!-- Google Analytics (ID em assets/js/config.js) -->
+    <script type="module" src="assets/js/analytics.js"></script>
 
     <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,15 +18,15 @@
     <link
         rel="preload"
         as="image"
-        href="./imagens/branding/faxada_da_empresa_2k.webp"
-        imagesrcset="./imagens/branding/faxada_da_empresa.webp 1200w, ./imagens/branding/faxada_da_empresa_2k.webp 2560w"
+        href="./assets/img/branding/fachada-2k.webp"
+        imagesrcset="./assets/img/branding/fachada.webp 1200w, ./assets/img/branding/fachada-2k.webp 2560w"
         imagesizes="100vw"
         fetchpriority="high"
     >
 
     <!-- CSS principal (compilado do style.scss) -->
-    <link rel="stylesheet" href="assets/style.css">
-    <link rel="icon" type="image/svg+xml" href="imagens/branding/icon.svg">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="icon" type="image/svg+xml" href="assets/img/branding/icon.svg">
 </head>
 <body>
 
@@ -63,10 +57,10 @@
         <!-- 1. HERO -->
         <section class="hero" id="start">
             <img
-                src="./imagens/branding/faxada_da_empresa_2k.webp"
+                src="./assets/img/branding/fachada-2k.webp"
                 srcset="
-                    ./imagens/branding/faxada_da_empresa.webp 1200w,
-                    ./imagens/branding/faxada_da_empresa_2k.webp 2560w
+                    ./assets/img/branding/fachada.webp 1200w,
+                    ./assets/img/branding/fachada-2k.webp 2560w
                 "
                 sizes="100vw"
                 width="2560"
@@ -146,7 +140,6 @@
                             </ul>
                             <div class="panel-footer">
                                 <a href="#contact-diagnostic" class="panel-cta" data-select-service="Site/Landing Page">Orçar página</a>
-                                <a href="paginas/ecossistemas_digitais.html" class="panel-link">Ver projetos →</a>
                             </div>
                         </div>
                     </article>
@@ -172,7 +165,6 @@
                             </ul>
                             <div class="panel-footer">
                                 <a href="#contact-diagnostic" class="panel-cta" data-select-service="Atendimento com IA">Orçar com IA</a>
-                                <a href="paginas/ecossistemas_digitais.html" class="panel-link">Ver projetos →</a>
                             </div>
                         </div>
                     </article>
@@ -198,7 +190,6 @@
                             </ul>
                             <div class="panel-footer">
                                 <a href="#contact-diagnostic" class="panel-cta" data-select-service="Sistema Web">Orçar sistema</a>
-                                <a href="paginas/ecossistemas_digitais.html" class="panel-link">Ver projetos →</a>
                             </div>
                         </div>
                     </article>
@@ -236,9 +227,9 @@
 
                     <div class="clients-grid">
                         <!-- Cliente 1 -->
-                        <div class="client-item" style="--i: 0;">
+                        <div class="client-item">
                             <div class="client-trigger" tabindex="0">
-                                <img src="imagens/logo_clientes/decodificando.webp" data-target="deco" width="120" height="65" alt="Decodificando Códigos">
+                                <img src="assets/img/clients/decodificando.webp" data-target="deco" width="120" height="65" alt="Decodificando Códigos">
                             </div>
                             <div class="client-tooltip" role="tooltip">
                                 <strong>Decodificando Códigos</strong>
@@ -247,9 +238,9 @@
                         </div>
 
                         <!-- Cliente 2 -->
-                        <div class="client-item" style="--i: 1;">
+                        <div class="client-item">
                             <a href="https://sevdesign.github.io/LinkPage-PsiSandyBraga/" target="_blank" rel="noopener noreferrer" class="client-trigger">
-                                <img src="imagens/logo_clientes/psi_sandy.webp" data-target="psi" width="120" height="74" alt="Psicóloga Sandy Braga">
+                                <img src="assets/img/clients/psi-sandy.webp" data-target="psi" width="120" height="74" alt="Psicóloga Sandy Braga">
                             </a>
                             <div class="client-tooltip" role="tooltip">
                                 <strong>Psi. Sandy Braga</strong>
@@ -259,9 +250,9 @@
                         </div>
 
                         <!-- Cliente 3 -->
-                        <div class="client-item" style="--i: 2;">
+                        <div class="client-item">
                             <a href="https://sevdesign.github.io/AragaoNutri/" target="_blank" rel="noopener noreferrer" class="client-trigger">
-                                <img src="imagens/logo_clientes/arthur_nutri.webp" data-target="nutri" width="100" height="100" alt="Arthur Aragão Nutricionista">
+                                <img src="assets/img/clients/arthur-nutri.webp" data-target="nutri" width="100" height="100" alt="Arthur Aragão Nutricionista">
                             </a>
                             <div class="client-tooltip" role="tooltip">
                                 <strong>Arthur Aragão Nutri</strong>
@@ -271,9 +262,9 @@
                         </div>
 
                         <!-- Cliente 4 -->
-                        <div class="client-item" style="--i: 3;">
+                        <div class="client-item">
                             <a href="https://sevdesign.github.io/Monte-Castelo-Links/" target="_blank" rel="noopener noreferrer" class="client-trigger">
-                                <img src="imagens/logo_clientes/buffet_castelo.webp" data-target="kids" width="100" height="138" alt="Buffet Monte Castelo Kids">
+                                <img src="assets/img/clients/buffet-castelo.webp" data-target="kids" width="100" height="138" alt="Buffet Monte Castelo Kids">
                             </a>
                             <div class="client-tooltip" role="tooltip">
                                 <strong>Buffet Monte Castelo Kids</strong>
@@ -295,7 +286,7 @@
                     </div>
 
                     <div class="comp-grid">
-                        <a href="paginas/performace_de_marca.html" class="comp-card">
+                        <a href="#contact-diagnostic" class="comp-card" data-select-service="Marca / Audiovisual">
                             <div class="comp-icon">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
@@ -310,7 +301,7 @@
                             <span class="comp-arrow" aria-hidden="true">→</span>
                         </a>
 
-                        <a href="paginas/producao_de_autoridade.html" class="comp-card">
+                        <a href="#contact-diagnostic" class="comp-card" data-select-service="Marca / Audiovisual">
                             <div class="comp-icon">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/>
@@ -339,7 +330,7 @@
                         </p>
 
                         <div class="direct-channels">
-                            <a href="https://wa.me/558894654939?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SevMarket%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="channel-card">
+                            <a href="https://wa.me/5588994654939" data-wa="Olá! Vim pelo site da SevMarket e quero um orçamento." target="_blank" rel="noopener noreferrer" class="channel-card">
                                 <span class="channel-icon whatsapp">
                                     <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                                         <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
@@ -464,7 +455,6 @@
 
             <div class="footer-links">
                 <a href="#solucoes">Soluções</a>
-                <a href="paginas/ecossistemas_digitais.html">Projetos Web</a>
                 <a href="#contact-diagnostic">Orçamento</a>
                 <a href="https://www.instagram.com/sev.market_/" target="_blank" rel="noopener noreferrer">Instagram</a>
             </div>
@@ -480,8 +470,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
 
     <!-- Scripts do projeto -->
-    <script src="assets/script_scroll.js" type="module"></script>
-    <script src="assets/script_slider.js" type="module"></script>
-    <script src="assets/script_forms.js" type="module"></script>
+    <script src="assets/js/pages/home.js" type="module"></script>
 </body>
 </html>

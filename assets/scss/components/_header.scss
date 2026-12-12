@@ -1,0 +1,98 @@
+@use '../abstracts' as *;
+
+// Header fixo
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.1rem 0;
+  transition: background $transition, padding $transition, border-color $transition;
+  border-bottom: 1px solid transparent;
+
+  &.scrolled {
+    background: rgba(8, 12, 20, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 0.8rem 0;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: $font-display;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.02em;
+
+    strong {
+      color: $brand-blue-light;
+      font-weight: 800;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: $brand-blue-light;
+      box-shadow: 0 0 12px $brand-blue-mid;
+    }
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    a {
+      color: rgba(248, 250, 252, 0.84);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color $transition;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  .btn-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.58rem 1.15rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    transition: background $transition, border-color $transition;
+
+    &:hover {
+      background: $brand-blue-mid;
+      border-color: $brand-blue-mid;
+    }
+  }
+}
+
+@include mobile {
+  .site-header {
+    .header-nav {
+      display: none;
+    }
+  }
+}

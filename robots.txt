@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /SiteOficial/demos/
 
 Sitemap: https://sevdesign.github.io/SiteOficial/sitemap.xml

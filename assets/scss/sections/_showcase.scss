@@ -1,0 +1,315 @@
+@use '../abstracts' as *;
+
+// Home — Vitrine horizontal travada
+
+.solutions-showcase {
+  position: relative;
+  z-index: 2;
+  background: radial-gradient(circle at 18% 20%, rgba(74, 125, 214, 0.14), transparent 45%), $bg-dark;
+  color: $text-on-dark;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5.5rem 0 4.5rem;
+  overflow: hidden;
+
+  .section-tag {
+    color: $brand-blue-light;
+  }
+
+  .showcase-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+
+    h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      color: $text-on-dark;
+
+      span {
+        color: $brand-blue-light;
+      }
+    }
+  }
+
+  .showcase-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-width: clamp(300px, 32vw, 460px);
+
+    .solutions-counter {
+      font-family: $font-display;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: $text-on-dark;
+      white-space: nowrap;
+
+      .divider {
+        color: #64748b;
+        margin: 0 0.25rem;
+      }
+    }
+
+    .solutions-progress-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+
+      .solutions-progress-fill {
+        width: 100%;
+        height: 100%;
+        background: $brand-blue-light;
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+    }
+  }
+
+  .solutions-viewport {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .solutions-track {
+    display: flex;
+    align-items: stretch;
+    gap: 2rem;
+    padding: 0 max(5vw, calc((100vw - 1240px) / 2));
+    width: max-content;
+    will-change: transform;
+  }
+
+  .solution-panel {
+    width: min(76vw, 840px);
+    min-height: 440px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    background: $bg-dark-card;
+    border: 1.5px solid $border-card-dark-blue;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7);
+    transition: border-color $transition, box-shadow $transition;
+
+    &:hover {
+      border-color: $brand-blue-light;
+      box-shadow:
+        0 0 0 1px $brand-blue-light,
+        0 24px 50px -22px rgba(74, 125, 214, 0.35);
+    }
+
+    .panel-media {
+      position: relative;
+      overflow: hidden;
+      background: #0c1220;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+
+      .panel-number {
+        position: absolute;
+        top: 1.25rem;
+        left: 1.25rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(8, 12, 20, 0.8);
+        backdrop-filter: blur(8px);
+        border: 1px solid $border-dark;
+        font-family: $font-display;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #fff;
+      }
+    }
+
+    &:hover .panel-media img {
+      transform: scale(1.04);
+    }
+
+    .panel-body {
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+
+      .panel-tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: $brand-blue-light;
+      }
+
+      h3 {
+        font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+        font-weight: 800;
+        color: $text-on-dark;
+      }
+
+      p {
+        color: $text-on-dark-muted;
+        font-size: 0.93rem;
+        line-height: 1.55;
+      }
+
+      .panel-highlights {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        li {
+          position: relative;
+          padding-left: 1.1rem;
+          font-size: 0.87rem;
+          color: $text-on-dark;
+
+          &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.5em;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: $brand-blue-light;
+          }
+        }
+      }
+
+      .panel-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+
+        .panel-cta {
+          padding: 0.65rem 1.25rem;
+          border-radius: 999px;
+          background: $brand-blue-mid;
+          color: #fff;
+          font-size: 0.85rem;
+          font-weight: 600;
+          transition: background $transition;
+
+          &:hover {
+            background: $brand-blue;
+          }
+        }
+
+        .panel-link {
+          font-size: 0.87rem;
+          font-weight: 600;
+          color: $text-on-dark-muted;
+          transition: color $transition;
+
+          &:hover {
+            color: #fff;
+          }
+        }
+      }
+    }
+
+    &--cta {
+      width: min(48vw, 480px);
+      grid-template-columns: 1fr;
+      background: linear-gradient(145deg, rgba(74, 125, 214, 0.24), $bg-dark-card 70%);
+      border-color: rgba(96, 165, 250, 0.55);
+
+      .panel-body {
+        justify-content: center;
+        padding: 3rem;
+
+        .panel-footer {
+          border-top: none;
+          padding-top: 0.5rem;
+        }
+      }
+    }
+  }
+
+  .mobile-swipe-hint {
+    display: none;
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+}
+
+@include mobile {
+  .solutions-showcase {
+    min-height: auto;
+    padding: 4.5rem 0 3.5rem;
+
+    .showcase-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .showcase-controls {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .solutions-viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .solutions-track {
+      gap: 1.15rem;
+      padding: 0 5vw;
+    }
+
+    .solution-panel {
+      width: 86vw;
+      min-height: auto;
+      grid-template-columns: 1fr;
+      scroll-snap-align: center;
+
+      .panel-media {
+        height: 210px;
+      }
+
+      .panel-body {
+        padding: 1.5rem;
+      }
+
+      &--cta {
+        width: 86vw;
+
+        .panel-body {
+          padding: 2rem 1.5rem;
+        }
+      }
+    }
+
+    .mobile-swipe-hint {
+      display: block;
+    }
+  }
+}
