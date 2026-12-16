@@ -1,0 +1,126 @@
+@use 'mixins' as *;
+
+.visit {
+  background: var(--paper);
+
+  &__grid {
+    display: grid;
+    gap: 3rem;
+
+    @include from-desktop {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 5rem;
+    }
+  }
+}
+
+.faq {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+
+  details {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.75rem;
+    padding-block: 0.875rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    .icon {
+      transition: transform 0.15s;
+    }
+  }
+
+  [open] summary .icon {
+    transform: rotate(180deg);
+  }
+
+  p {
+    max-width: 62ch;
+    padding-bottom: 1.25rem;
+    color: var(--ink-soft);
+  }
+}
+
+.place {
+  margin-top: 1.25rem;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+
+  &__map img {
+    width: 100%;
+  }
+
+  &__body {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  address {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  &__hours {
+    display: grid;
+    gap: 0.25rem;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    dt {
+      color: var(--ink-muted);
+    }
+
+    dd {
+      font-weight: 600;
+    }
+  }
+}
+
+.footer {
+  // Folga para o botão flutuante não cobrir o rodapé
+  padding-block: 2rem 6rem;
+  color: #fff;
+  background: var(--night);
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  &__credit {
+    font-size: 0.875rem;
+    color: var(--night-muted);
+  }
+
+  @include from-desktop {
+    padding-block: 2.5rem;
+  }
+}

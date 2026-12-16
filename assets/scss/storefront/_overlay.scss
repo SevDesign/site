@@ -1,0 +1,205 @@
+@use 'mixins' as *;
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+}
+
+dialog {
+  max-width: none;
+  max-height: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+
+  &::backdrop {
+    background: rgba(11, 18, 32, 0.62);
+  }
+}
+
+// Mobile: sobe de baixo. Desktop: gaveta à direita (ficha) ou janela central (demais).
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+
+  &__panel {
+    position: relative;
+    background: #fff;
+    border-radius: 14px 14px 0 0;
+    animation: rise 0.22s ease-out;
+  }
+
+  .close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(11, 18, 32, 0.2);
+  }
+
+  &__body {
+    display: grid;
+    gap: 1.125rem;
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  h2 {
+    padding-right: 3rem;
+    font-size: 1.625rem;
+  }
+
+  @include from-tablet {
+    &:not([data-variant='model']) {
+      inset: 0;
+      width: min(30rem, 100% - 2.5rem);
+      height: fit-content;
+      margin: auto;
+
+      .sheet__panel {
+        border-radius: 14px;
+      }
+
+      .sheet__body {
+        padding: 2rem;
+      }
+    }
+
+    &[data-variant='model'] {
+      inset: 0 0 0 auto;
+      width: 29rem;
+      height: 100%;
+
+      .sheet__panel {
+        height: 100%;
+        border-radius: 0;
+        animation-name: slide-in;
+      }
+
+      .sheet__body {
+        height: 100%;
+        max-height: none;
+        align-content: start;
+        padding: 0 2rem 2rem;
+      }
+    }
+  }
+
+  &[data-variant='tip'] p {
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+}
+
+.ficha {
+  &__media {
+    position: relative;
+    margin: -1.5rem -1.25rem 0;
+    padding: 2.5rem 1.5rem 1rem;
+    background: var(--stage);
+    border-radius: 14px 14px 0 0;
+
+    img {
+      width: min(100%, 20rem);
+      margin-inline: auto;
+    }
+
+    .tag {
+      position: absolute;
+      top: 1.125rem;
+      left: 1.25rem;
+    }
+
+    @include from-tablet {
+      margin: 0 -2rem;
+      border-radius: 0;
+    }
+  }
+
+  &__ideal {
+    margin-top: -0.625rem;
+    color: var(--ink-soft);
+  }
+
+  &__actions {
+    display: grid;
+    gap: 0.5rem;
+
+    @include from-tablet {
+      grid-template-columns: 1.25fr 1fr;
+
+      .btn {
+        padding-inline: 0.5rem;
+      }
+    }
+  }
+
+  &__table {
+    border-top: 1px solid var(--line);
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-block: 0.625rem;
+      font-size: 0.9375rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    dt {
+      color: var(--ink-muted);
+    }
+
+    dd {
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+}
+
+.video {
+  margin: -1.5rem -1.25rem 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  color: #fff;
+  background: var(--night);
+  border-radius: 14px 14px 0 0;
+
+  @include from-tablet {
+    margin: -2rem -2rem 0;
+  }
+
+  iframe,
+  video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  &__empty {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    height: 100%;
+
+    .icon {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+}

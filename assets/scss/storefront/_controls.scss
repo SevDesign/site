@@ -1,0 +1,237 @@
+// Botões, pílulas, campos e sliders.
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.625rem 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s, border-color 0.15s;
+
+  &--primary {
+    color: var(--night);
+    background: var(--volt);
+
+    &:hover {
+      background: var(--volt-deep);
+    }
+  }
+
+  &--wa {
+    color: #fff;
+    background: var(--whatsapp);
+
+    &:hover {
+      background: var(--whatsapp-deep);
+    }
+  }
+
+  &--dark {
+    color: #fff;
+    background: var(--night);
+
+    &:hover {
+      background: var(--navy);
+    }
+  }
+
+  &--outline {
+    border-color: var(--line-strong);
+
+    &:hover {
+      border-color: var(--ink);
+    }
+  }
+
+  &--ghost {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.38);
+
+    &:hover {
+      border-color: #fff;
+    }
+  }
+
+  &--lg {
+    min-height: 3.375rem;
+    font-size: 1.0625rem;
+  }
+
+  &--compact {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  &--block {
+    width: 100%;
+  }
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.pills {
+  display: flex;
+  gap: 0.5rem;
+
+  &--fill .pill {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.5rem;
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #fff;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 99px;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+
+  &:hover {
+    border-color: var(--ink);
+  }
+
+  &__count {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  &[aria-pressed='true'] {
+    color: #fff;
+    background: var(--night);
+    border-color: var(--night);
+
+    .pill__count {
+      color: rgba(255, 255, 255, 0.72);
+    }
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+
+  label,
+  &__label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  // Rótulo e campo na mesma linha
+  &--inline {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  // Rótulo e valor em cima, slider embaixo
+  &--range {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0 1rem;
+
+    input {
+      grid-column: 1 / -1;
+    }
+  }
+
+  output {
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type='text'] {
+    width: 100%;
+    height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: #fff;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+  }
+}
+
+select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 2.75rem 0 0.875rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.875rem center / 1.25rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  appearance: none;
+}
+
+@mixin range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  background: #fff;
+  border: 0.5rem solid var(--night);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(11, 18, 32, 0.3);
+}
+
+// --fill é definido em simulator.js
+input[type='range'] {
+  width: 100%;
+  height: 2.75rem;
+  background: linear-gradient(var(--night), var(--night)) no-repeat left center / var(--fill, 0%) 0.375rem,
+    linear-gradient(var(--line-strong), var(--line-strong)) no-repeat center / 100% 0.375rem;
+  appearance: none;
+  touch-action: pan-y;
+
+  &::-webkit-slider-thumb {
+    @include range-thumb;
+
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    @include range-thumb;
+
+    box-sizing: border-box;
+  }
+}
+
+.form-note {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}

@@ -1,0 +1,33 @@
+// Demo NEW | Mobilidade Elétrica (demos/new-sobral/) → assets/css/new-sobral.css
+@use '../storefront';
+
+:root {
+  // Fachada e interior da loja
+  --night: #0b1220;
+  --graphite: #111827;
+  --navy: #1b3358;
+  --night-muted: #b6c1d1;
+
+  // Superfícies claras
+  --paper: #f3f5f8;
+  --stage: #e6ebf2;
+  --line: #dde3eb;
+  --line-strong: #b9c3d0;
+  --ink: #111827;
+  --ink-soft: #374151;
+  --ink-muted: #566173;
+
+  // Ação principal e energia
+  --volt: #facc15;
+  --volt-deep: #eab308;
+
+  // Só em links de WhatsApp
+  --whatsapp: #15803d;
+  --whatsapp-deep: #116932;
+
+  --focus: #3b82f6;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --gutter: max(1.25rem, calc((100% - 75rem) / 2));
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

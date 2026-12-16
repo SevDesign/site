@@ -1,0 +1,14 @@
+// Mobile-first: acima dos breakpoints de abstracts/_tokens.scss.
+@use '../abstracts' as *;
+
+@mixin from-desktop {
+  @media (min-width: #{$bp-mobile + 1px}) {
+    @content;
+  }
+}
+
+@mixin from-tablet {
+  @media (min-width: #{$bp-small + 1px}) {
+    @content;
+  }
+}

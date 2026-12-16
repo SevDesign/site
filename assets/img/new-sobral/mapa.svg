@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400"><rect width="720" height="400" fill="#e3e8ef"/>
+<g stroke="#fff" stroke-linecap="round"><g stroke-width="11"><path d="M-20 60L740 -30M-20 150L740 40M-20 340L740 262M-20 420L740 350M60 -20L120 420M190 -20L250 420M330 -20L384 420M470 -20L520 420M610 -20L660 420"/></g><g stroke-width="6"><path d="M-20 196L740 106M-20 384L740 304M124 -20L182 420M262 -20L316 420M540 -20L588 420"/></g></g>
+<path d="M402 60l60-7 10 78-60 8zM270 300l46-5 8 58-46 5z" fill="#cfe0d2"/>
+<path d="M-20 262L740 176" stroke="#c9d1dc" stroke-width="34"/><path d="M-20 262L740 176" stroke="#fff" stroke-width="28"/>
+<text x="70" y="258" transform="rotate(-6.45 70 258)" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#4b5563">Av. Dr. Guarani</text>
+<ellipse cx="430" cy="212" rx="20" ry="6" fill="#0b1220" opacity=".25"/><path d="M430 210c-28-36-42-56-42-78a42 42 0 1 1 84 0c0 22-14 42-42 78z" fill="#0b1220"/><path d="M434 106l-20 30h15l-6 22 23-32h-15z" fill="#facc15"/></svg>
