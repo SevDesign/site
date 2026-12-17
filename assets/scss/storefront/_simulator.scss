@@ -46,6 +46,13 @@
     color: var(--night-muted);
   }
 
+  &__cap {
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--night-muted);
+  }
+
   &__installment {
     display: flex;
     align-items: baseline;

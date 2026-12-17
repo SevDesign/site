@@ -3,15 +3,15 @@ import { h, icon } from '../dom.js';
 import { needsLicense, recommend } from '../domain.js';
 import { number } from '../format.js';
 import { openOverlay } from '../overlay.js';
-import { createMockProvider } from './provider.js';
+import { createProvider } from './provider.js';
 
 const LOCAL_DELAY_MS = 450;
-const HISTORY_MESSAGES = 12; // 6 turnos, igual ao limite do sev-ai-api
+const HISTORY_MESSAGES = 6; // = ChatService::MAX_HISTORY_TURNS no sev-ai-api (mensagens, em pares)
 
 export const initConsultant = (dialog, ctx, sheets) => {
     const { config, lead } = ctx;
     const { consultant } = config;
-    const provider = createMockProvider(config);
+    const provider = createProvider(config);
     const log = dialog.querySelector('[data-log]');
     const options = dialog.querySelector('[data-options]');
     const form = dialog.querySelector('form');
@@ -68,7 +68,9 @@ export const initConsultant = (dialog, ctx, sheets) => {
         const result = await answer();
         typing.remove();
         add('bot', result.reply, (result.modelIds || []).map(modelCard));
-        history.push({ role: 'user', text: userText }, { role: 'model', text: result.reply });
+        // Botões locais entram no histórico com os modelos que viraram card: a IA entende "ela sobe ladeira?".
+        const cards = (result.modelIds || []).map((id) => ctx.getModel(id).name).filter((name) => !result.reply.includes(name));
+        history.push({ role: 'user', text: userText }, { role: 'model', text: cards.length ? `${result.reply} ${cards.join(' e ')}.` : result.reply });
         history.splice(0, Math.max(0, history.length - HISTORY_MESSAGES));
         updateHandoff();
         busy = false;
@@ -123,10 +125,11 @@ export const initConsultant = (dialog, ctx, sheets) => {
         if (!message || busy) return;
         input.value = '';
         turn(message, async () => {
-            const result = await provider.reply({ message, history: [...history] });
+            const result = await provider.reply({ message, history: [...history], contextId: lead.modelId });
             const entry = consultant.knowledge.find((item) => item.topic === result.topic);
             if (entry) lead.topics.add(entry.label);
-            if (result.unanswered) lead.question = message;
+            // Pedido que só o vendedor resolve (ou sem resposta): a pergunta vai no resumo do WhatsApp.
+            if (result.unanswered || result.handoff) lead.question = message;
             if (result.modelIds?.length) [lead.modelId] = result.modelIds;
             return result;
         });
@@ -145,8 +148,11 @@ export const initConsultant = (dialog, ctx, sheets) => {
         sync();
     }
 
+    input.addEventListener('focus', provider.warm);
+
     return {
         open: () => {
+            provider.warm();
             if (!started) {
                 started = true;
                 add('bot', consultant.greeting);

@@ -1,7 +1,7 @@
 // NEW | Mobilidade Elétrica: TODO dado da loja vive aqui (contato, catálogo, simulador, hub, FAQ, IA).
-// Fonte única para qualquer versão da página (demos/new-sobral/, demos/new-sobral-v2/...): sem DOM,
-// sem estilo e sem caminho relativo à página. Para outro cliente, copie este arquivo e troque os
-// valores: o motor em assets/js/storefront/ não conhece nenhuma loja.
+// Lido só por storefront/store-source.js: sem DOM, sem estilo e sem caminho relativo à página.
+// Para outro cliente, copie este arquivo e troque os valores: o motor em assets/js/storefront/
+// não conhece nenhuma loja.
 //
 // Os itens marcados com [CONFIRMAR] são ilustrativos e precisam ser validados com o lojista.
 
@@ -155,7 +155,8 @@ export default {
     // Estado inicial do simulador. O que está em `advanced` só aparece no modo avançado. [CONFIRMAR]
     simulator: {
         modelId: 'mt2-pro',
-        weekly: { min: 20, max: 200, step: 5, initial: 70 },
+        // R$ 50 numa moto a 35 km/l: ~40 km por dia, dentro de 1 carga da MT2 Pro (50 km).
+        weekly: { min: 20, max: 200, step: 5, initial: 50 },
         down: { step: 100, initial: 1500 },
         // Transporte que a elétrica substitui. Sem costPerKm, o custo sai do consumo e do preço da gasolina.
         transports: [
@@ -253,6 +254,9 @@ export default {
     consultant: {
         name: 'Consultor NEW',
         greeting: 'Oi! Tiro dúvidas sobre as elétricas da NEW e ajudo a escolher o modelo. Por onde começamos?',
+        // Texto livre vai para o sev-ai-api (prompt e catálogo no servidor: tenants/new-sobral.json).
+        // Sem `api`, ou com a API fora do ar, o chat responde pela base local `knowledge`.
+        api: { tenant: 'new-sobral' },
         quickReplies: [
             { label: 'Precisa de CNH ou placa?', topic: 'cnh' },
             { label: 'Qual bike ideal pro meu trajeto?', flow: 'match' },

@@ -59,7 +59,8 @@ export const initSimulator = (root, ctx) => {
             weeklySpend: state.weekly,
             costPerKm: state.transport.costPerKm ?? state.fuelPrice / state.kmPerLiter,
             tariff: state.tariff,
-            kwhPerKm: energy.kwhPerKm
+            kwhPerKm: energy.kwhPerKm,
+            maxWeeklyKm: model.rangeKm * 7
         });
         const monthly = installment(model.price - state.down, finance.monthlyRate, state.months);
 
@@ -69,6 +70,8 @@ export const initSimulator = (root, ctx) => {
         $('[data-installment]').textContent = money(monthly);
         $('[data-coverage]').replaceChildren(...coverageContent(result.monthly, monthly));
         $('[data-year]').textContent = `Economia estimada em um ano: ${money(result.yearly)}`;
+        $('[data-cap]').textContent = `Conta limitada a 1 carga/dia da ${model.name} (${model.rangeKm} km).`;
+        $('[data-cap]').hidden = !result.capped;
         send.href = ctx.waUrl([
             'Olá! Fiz uma simulação na página:',
             '',
