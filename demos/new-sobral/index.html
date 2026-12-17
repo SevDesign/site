@@ -40,13 +40,16 @@
     </svg>
 
     <!-- A. Hero -->
-    <section class="hero">
+    <section class="hero" id="topo">
         <header class="topbar">
             <a class="logo" href="#" aria-label="NEW Mobilidade Elétrica, início">
                 <span class="logo__mark">NEW</span>
                 <span class="logo__text">Mobilidade<br>Elétrica</span>
             </a>
-            <a class="btn btn--ghost btn--compact" href="#loja"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Como chegar</span></a>
+            <div class="topbar__actions">
+                <a class="btn btn--ghost btn--compact topbar__pin" href="#loja"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Como chegar</span></a>
+                <a class="btn btn--wa btn--compact topbar__wa" href="https://wa.me/5588982218989" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
+            </div>
         </header>
 
         <div class="hero__content">
@@ -57,14 +60,14 @@
 
         <!-- Trocar por foto real do showroom (5:4, bike à direita, fundo claro) -->
         <div class="hero__stage">
-            <img src="../../assets/img/new-sobral/mt2-pro.svg" alt="MT2 Pro, elétrica urbana da NEW" width="740" height="490" fetchpriority="high">
+            <img src="../../assets/img/new-sobral/mt2-pro.svg" alt="MT2 Pro, elétrica da NEW" width="740" height="490" fetchpriority="high">
         </div>
 
         <div class="hero__actions">
             <button type="button" class="btn btn--primary btn--lg" data-open="test-ride">Agendar Test Ride Grátis</button>
             <button type="button" class="btn btn--ghost btn--lg" data-open="consultor">Falar com Consultor IA</button>
             <ul class="hero__facts">
-                <li>Opções sem CNH</li>
+                <li>Sem CNH (autopropelidos)</li>
                 <li>Tomada comum</li>
                 <li>Oficina própria</li>
             </ul>
@@ -98,12 +101,12 @@
                             <select id="sim-model"></select>
                         </div>
                         <div class="field field--range">
-                            <label for="sim-weekly">Gasto por semana (gasolina/app)</label>
+                            <label for="sim-weekly">Gasto por semana?</label>
                             <output for="sim-weekly" data-weekly></output>
                             <input type="range" id="sim-weekly">
                         </div>
                         <div class="field field--range">
-                            <label for="sim-down">Entrada (opcional)</label>
+                            <label for="sim-down">Entrada</label>
                             <output for="sim-down" data-down></output>
                             <input type="range" id="sim-down">
                         </div>
@@ -228,6 +231,18 @@
         </div>
     </dialog>
 
+    <script type="module">
+        const hero = document.querySelector('.hero');
+        if (hero && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    document.body.classList.toggle('is-past-hero', !entry.isIntersecting);
+                },
+                { threshold: 0 }
+            );
+            observer.observe(hero);
+        }
+    </script>
     <noscript><p class="noscript">Ative o JavaScript para ver os modelos e simular.</p></noscript>
 </body>
 </html>

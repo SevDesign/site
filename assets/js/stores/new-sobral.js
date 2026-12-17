@@ -30,7 +30,7 @@
 const asset = (file) => new URL(`../../img/new-sobral/${file}`, import.meta.url).href;
 
 // Premissas de energia [CONFIRMAR tarifa vigente na conta de luz]
-const TARIFF = 0.95;            // R$/kWh
+const TARIFF = 0.7;            // R$/kWh
 const CHARGER_EFFICIENCY = 0.85;
 
 /** @type {Model[]} Fichas e preços [CONFIRMAR] */
@@ -116,9 +116,7 @@ const LICENSE_ANSWER = 'Depende do modelo. Os autopropelidos (até 1.000 W, até
 export default {
     store: {
         name: 'NEW Mobilidade Elétrica',
-        // [CONFIRMAR] DDI + DDD + número, só dígitos. Vazio: o WhatsApp abre com a mensagem pronta
-        // e pede para escolher o contato, então a página nunca escreve para o número errado.
-        whatsapp: '',
+        whatsapp: '5588982218989',
         instagram: 'new.sobral',
         address: 'Av. Dr. Guarani, 1010 - Sobral, CE',
         // [CONFIRMAR]
@@ -131,8 +129,8 @@ export default {
     filters: [
         { id: 'todos', label: 'Todos' },
         { id: 'sem-cnh', label: 'Sem CNH (Autopropelido)' },
-        { id: 'urbano', label: 'Urbano / Trabalho' },
-        { id: 'potencia', label: 'Potência / Off-Road' }
+        { id: 'urbano', label: 'Dia a dia' },
+        { id: 'potencia', label: 'Mais força' }
     ],
 
     models,
@@ -165,7 +163,7 @@ export default {
         ],
         advanced: {
             kmPerLiter: { label: 'Moto (km/l)', initial: 35, min: 5, max: 80, decimals: 0, fuelOnly: true },
-            fuelPrice: { label: 'Gasolina (R$/l)', initial: 6.3, min: 3, max: 15, decimals: 2, fuelOnly: true },
+            fuelPrice: { label: 'Gasolina (R$/l)', initial: 6.9, min: 3, max: 15, decimals: 2, fuelOnly: true },
             tariff: { label: 'Energia (R$/kWh)', initial: TARIFF, min: 0.3, max: 3, decimals: 2 }
         }
     },
