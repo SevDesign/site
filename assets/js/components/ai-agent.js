@@ -19,7 +19,7 @@ const MAX_MESSAGE_CHARS = 500;             // = ChatService::MAX_MESSAGE_CHARS n
 const WA_SUMMARY_CHARS = 200;
 const WA_HOSTS = new Set(['wa.me', 'api.whatsapp.com']);
 
-// Resolvido a partir deste módulo: funciona em qualquer página sob /SiteOficial/.
+// Resolvido a partir deste módulo: funciona em qualquer página sob /site/.
 const AVATAR_URL = new URL('../../img/branding/icon.svg', import.meta.url).href;
 
 const GREETING = 'Oi! Sou o assistente da SevMarket. Posso tirar suas dúvidas sobre sites, atendimento com IA e sistemas web. Escolha um tema abaixo ou escreva sua pergunta.';
