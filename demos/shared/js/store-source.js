@@ -1,5 +1,5 @@
 // Única porta de entrada dos dados da loja: a interface só recebe o objeto pronto e não sabe de onde ele veio.
-// Hoje a fonte é um módulo JS (assets/js/stores/<loja>.js). Para um CMS ou planilha, passe a URL de um JSON
+// Hoje a fonte é um módulo JS (demos/<loja>/store.js). Para um CMS ou planilha, passe a URL de um JSON
 // com o mesmo formato. Atenção: o JSON não calcula nada; textos que o módulo monta (ex.: custo de recarga)
 // e caminhos de imagem precisam vir prontos.
 

@@ -1,6 +1,6 @@
 // NEW | Mobilidade Elétrica: TODO dado da loja vive aqui (contato, catálogo, simulador, hub, FAQ, IA).
 // Lido só por storefront/store-source.js: sem DOM, sem estilo e sem caminho relativo à página.
-// Para outro cliente, copie este arquivo e troque os valores: o motor em assets/js/storefront/
+// Para outro cliente, copie este arquivo e troque os valores: o motor em demos/shared/js/
 // não conhece nenhuma loja.
 //
 // Os itens marcados com [CONFIRMAR] são ilustrativos e precisam ser validados com o lojista.
@@ -27,7 +27,7 @@
  */
 
 // Resolvido a partir deste módulo: funciona em qualquer pasta que importe o config.
-const asset = (file) => new URL(`../../img/new-sobral/${file}`, import.meta.url).href;
+const asset = (file) => new URL(`./img/${file}`, import.meta.url).href;
 
 // Premissas de energia [CONFIRMAR tarifa vigente na conta de luz]
 const TARIFF = 0.7;            // R$/kWh

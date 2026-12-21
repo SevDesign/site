@@ -4,7 +4,7 @@
 // (context_id). Prompt, catálogo e regras ficam no servidor (sev-ai-api/tenants/<tenant>.json).
 // Contrato: reply({ message, history, contextId }) => Promise<{ reply, topic?, modelIds?, unanswered?, handoff?, source }>
 // Os botões de 1 toque e a qualificação continuam locais (consultant/index.js).
-import { AI_PROXY_URL } from '../../config.js';
+import { AI_PROXY_URL } from '../../../../assets/js/config.js';
 
 const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const THINKING_MS = 650;
