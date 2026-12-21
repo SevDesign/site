@@ -1,0 +1,13 @@
+// Segmento mobilidade elétrica (NEW): skin completa da vitrine. O tema (cores, raios, fonte) vem das
+// custom properties do style.scss de cada cliente. A ordem abaixo é a ordem do CSS gerado.
+@forward '../base';
+@forward '../controls';
+@forward 'hero';
+@forward '../carousel';
+@forward 'catalog';
+@forward 'simulator';
+@forward 'hub';
+@forward 'workshop';
+@forward '../visit';
+@forward '../overlay';
+@forward '../consultant';

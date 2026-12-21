@@ -250,7 +250,9 @@ export default {
     ],
 
     consultant: {
-        name: 'Consultor NEW',
+        name: 'Atendente virtual',
+        // Sai do botão flutuante na primeira rolagem, uma vez por sessão. Sem `teaser`, o botão só aparece.
+        teaser: 'Precisa de CNH? Quanto gasta para carregar? Pergunte aqui.',
         greeting: 'Oi! Tiro dúvidas sobre as elétricas da NEW e ajudo a escolher o modelo. Por onde começamos?',
         // Texto livre vai para o sev-ai-api (prompt e catálogo no servidor: tenants/new-sobral.json).
         // Sem `api`, ou com a API fora do ar, o chat responde pela base local `knowledge`.

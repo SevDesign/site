@@ -1,5 +1,9 @@
 @use 'mixins' as *;
 
+// Botão flutuante do atendente virtual e a mensagem que sai dele (page.js initFab).
+$fab-size: 3.5rem;
+$fab-gap: 0.75rem;
+
 .fab {
   position: fixed;
   right: 1rem;
@@ -9,8 +13,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: $fab-size;
+  height: $fab-size;
   font-weight: 700;
   color: #fff;
   background: var(--night);
@@ -23,13 +27,40 @@
   transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
 
   .icon {
-    width: 1.625rem;
-    height: 1.625rem;
+    width: 1.75rem;
+    height: 1.75rem;
     color: var(--volt);
   }
 
-  span {
+  &__label {
     display: none;
+  }
+
+  // Selo de mensagem não lida: entra com a mensagem e sai quando o chat abre
+  &::after {
+    content: '1';
+    position: absolute;
+    top: -0.3125rem;
+    right: -0.3125rem;
+    display: grid;
+    place-items: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--night);
+    background: var(--volt);
+    border: 2px solid #fff;
+    border-radius: 99px;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.2s, transform 0.25s;
+  }
+
+  &.has-news::after {
+    opacity: 1;
+    transform: none;
   }
 
   &.is-visible {
@@ -44,9 +75,88 @@
     width: auto;
     padding-inline: 1.125rem 1.375rem;
 
-    span {
+    &__label {
       display: inline;
     }
+  }
+}
+
+// Balão logo acima do botão, com o canto do lado dele fechado; não ocupa a tela toda nem trava a rolagem
+.fab-teaser {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom) + #{$fab-size + $fab-gap});
+  z-index: 10;
+  width: max-content;
+  max-width: min(17rem, 100vw - 2rem);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 4px;
+  box-shadow: 0 12px 32px -10px rgba(11, 18, 32, 0.32);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.94);
+  transform-origin: calc(100% - #{$fab-size * 0.5}) 100%;
+  transition: opacity 0.2s, transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.15), visibility 0.25s;
+
+  &.is-visible {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  &__open {
+    display: grid;
+    gap: 0.125rem;
+    width: 100%;
+    padding: 0.75rem 2.75rem 0.875rem 1rem;
+    text-align: left;
+    border-radius: inherit;
+  }
+
+  &__from {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  &__text {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--ink-muted);
+    border-radius: 50%;
+
+    .icon {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    &:hover {
+      color: var(--ink);
+      background: var(--paper);
+    }
+  }
+
+  @include from-desktop {
+    right: 1.5rem;
+    bottom: $fab-size + $fab-gap + 1.5rem;
+    max-width: 18rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    transition: opacity 0.2s, visibility 0.2s;
   }
 }
 
@@ -97,6 +207,11 @@
     color: var(--night);
     background: var(--volt);
     border-radius: var(--radius-sm);
+
+    .icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
   }
 
   &__scroll {

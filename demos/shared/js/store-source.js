@@ -3,10 +3,11 @@
 // com o mesmo formato. Atenção: o JSON não calcula nada; textos que o módulo monta (ex.: custo de recarga)
 // e caminhos de imagem precisam vir prontos.
 
-const REQUIRED = ['store', 'models', 'finance', 'energy', 'simulator', 'filters', 'testRide', 'hub', 'workshop', 'faq', 'consultant'];
-
-/** @param {(() => Promise<{ default: object }>) | string} source import() do módulo da loja ou URL de um JSON. */
-export const loadStoreConfig = async (source) => {
+/**
+ * @param {(() => Promise<{ default: object }>) | string} source import() do módulo da loja ou URL de um JSON.
+ * @param {string[]} required Chaves que o segmento exige (REQUIRED de mobility/ ou solar/).
+ */
+export const loadStoreConfig = async (source, required = []) => {
     let config;
     if (typeof source === 'string') {
         const response = await fetch(source, { headers: { Accept: 'application/json' } });
@@ -16,7 +17,7 @@ export const loadStoreConfig = async (source) => {
         config = (await source()).default;
     }
 
-    const missing = REQUIRED.filter((key) => !(key in config));
+    const missing = ['store', 'models', ...required].filter((key) => !(key in config));
     if (missing.length || !Array.isArray(config.models) || !config.models.length) {
         throw new Error(`Dados da loja incompletos: ${missing.join(', ') || 'models vazio'}`);
     }

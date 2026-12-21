@@ -1,4 +1,5 @@
-// Regras de negócio puras (sem DOM): CNH, parcelas, energia e recomendação.
+// Mobilidade elétrica: regras puras (sem DOM) de CNH, recarga, economia e recomendação.
+// A parcela (tabela Price) é comum aos segmentos e fica em ../finance.js.
 
 // Contran 996/2023: acima de qualquer limite, o veículo deixa de ser autopropelido.
 const SELF_PROPELLED_LIMITS = { powerW: 1000, speedKmh: 32, wheelbaseCm: 130, widthCm: 70 };
@@ -11,13 +12,6 @@ export const matchesFilter = (model, filterId) => {
     if (filterId === 'todos') return true;
     if (filterId === 'sem-cnh') return !needsLicense(model);
     return model.uses.includes(filterId);
-};
-
-/** Parcela fixa (tabela Price). */
-export const installment = (principal, monthlyRate, months) => {
-    if (principal <= 0) return 0;
-    if (!monthlyRate) return principal / months;
-    return (principal * monthlyRate) / (1 - (1 + monthlyRate) ** -months);
 };
 
 export const chargeCost = ({ battery }, { tariff, chargerEfficiency }) =>

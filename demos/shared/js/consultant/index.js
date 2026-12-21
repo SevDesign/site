@@ -1,14 +1,22 @@
-// Chat do consultor: botões de 1 clique, qualificação em 2 perguntas e transbordo para o WhatsApp.
-import { h, icon } from '../dom.js';
-import { needsLicense, recommend } from '../domain.js';
-import { number } from '../format.js';
+// Chat do consultor: botões de 1 clique, fluxos de qualificação e transbordo para o WhatsApp.
+// Genérico: o segmento entrega o card de um item do catálogo, as partes do resumo e os fluxos.
+import { h } from '../dom.js';
 import { openOverlay } from '../overlay.js';
 import { createProvider } from './provider.js';
 
 const LOCAL_DELAY_MS = 450;
 const HISTORY_MESSAGES = 6; // = ChatService::MAX_HISTORY_TURNS no sev-ai-api (mensagens, em pares)
 
-export const initConsultant = (dialog, ctx, sheets) => {
+/**
+ * @param {HTMLDialogElement} dialog
+ * @param {object} ctx createContext()
+ * @param {{
+ *   card: (id: string) => HTMLElement,
+ *   summary: () => (string|false|null)[],
+ *   flows: (chat: { turn, local, answerTopic }) => Record<string, (quick) => unknown>
+ * }} segment
+ */
+export const initConsultant = (dialog, ctx, segment) => {
     const { config, lead } = ctx;
     const { consultant } = config;
     const provider = createProvider(config);
@@ -26,20 +34,10 @@ export const initConsultant = (dialog, ctx, sheets) => {
     const scrollDown = () => { log.scrollTop = log.scrollHeight; };
 
     const updateHandoff = () => {
-        const parts = [lead.modelId && ctx.getModel(lead.modelId).name, lead.distance && `${lead.distance} por dia`, lead.terrain, ...lead.topics].filter(Boolean);
+        const parts = [...segment.summary(), ...lead.topics].filter(Boolean);
         summary.hidden = parts.length === 0;
         summary.textContent = `Resumo: ${parts.join(' · ')}`;
         handoff.href = ctx.leadWaUrl();
-    };
-
-    const modelCard = (id) => {
-        const model = ctx.getModel(id);
-        return h('button', { type: 'button', class: 'chat-model', onClick: () => sheets.openModel(id) },
-            h('img', { src: model.image, alt: '', width: 740, height: 490 }),
-            h('span', {},
-                h('strong', {}, model.name),
-                h('small', {}, `${number(model.powerW)} W · ${model.rangeKm} km · ${needsLicense(model) ? 'exige CNH A/ACC' : 'sem CNH'}`),
-                h('em', {}, 'Ver ficha')));
     };
 
     const add = (role, text, extra = []) => {
@@ -67,8 +65,8 @@ export const initConsultant = (dialog, ctx, sheets) => {
         scrollDown();
         const result = await answer();
         typing.remove();
-        add('bot', result.reply, (result.modelIds || []).map(modelCard));
-        // Botões locais entram no histórico com os modelos que viraram card: a IA entende "ela sobe ladeira?".
+        add('bot', result.reply, (result.modelIds || []).map(segment.card));
+        // Botões locais entram no histórico com os itens que viraram card: a IA entende "ela sobe ladeira?".
         const cards = (result.modelIds || []).map((id) => ctx.getModel(id).name).filter((name) => !result.reply.includes(name));
         history.push({ role: 'user', text: userText }, { role: 'model', text: cards.length ? `${result.reply} ${cards.join(' e ')}.` : result.reply });
         history.splice(0, Math.max(0, history.length - HISTORY_MESSAGES));
@@ -86,34 +84,9 @@ export const initConsultant = (dialog, ctx, sheets) => {
         return { reply: entry.answer };
     }));
 
-    const askTerrain = (distance) => turn(distance.label, local(() => {
-        lead.distance = distance.label;
-        return {
-            reply: consultant.match.terrain.question,
-            options: consultant.match.terrain.options.map((terrain) => ({ label: terrain.label, run: () => finishMatch(distance, terrain) }))
-        };
-    }));
+    const flows = segment.flows({ turn, local, answerTopic });
 
-    const finishMatch = (distance, terrain) => turn(terrain.label, local(() => {
-        lead.terrain = terrain.label;
-        const found = recommend(config.models, { km: distance.km, hills: terrain.hills, passenger: terrain.passenger });
-        if (!found.length) return { reply: 'Nenhum modelo da vitrine cobre isso com folga. O vendedor pode ver outra opção com você.' };
-        lead.modelId = found[0].id;
-        const intro = found.length > 1 ? 'Estas duas atendem com folga de bateria:' : 'Esta atende com folga de bateria:';
-        const warning = found.every(needsLicense) ? ' Para essa distância, o modelo já exige ACC ou CNH A.' : '';
-        return { reply: intro.replace(':', warning ? '.' : ':') + warning, modelIds: found.map(({ id }) => id) };
-    }));
-
-    const startMatch = (label) => turn(label, local(() => ({
-        reply: consultant.match.distance.question,
-        options: consultant.match.distance.options.map((distance) => ({ label: distance.label, run: () => askTerrain(distance) }))
-    })));
-
-    const run = (quick) => {
-        if (quick.flow === 'match') return startMatch(quick.label);
-        if (quick.flow === 'test-ride') return sheets.openTestRide();
-        return answerTopic(quick.label, quick.topic);
-    };
+    const run = (quick) => (quick.flow ? flows[quick.flow](quick) : answerTopic(quick.label, quick.topic));
 
     function menu() {
         return consultant.quickReplies.map((quick) => ({ label: quick.label, run: () => run(quick) }));

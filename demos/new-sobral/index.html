@@ -16,7 +16,7 @@
 
     <!-- Dados da loja em store.js -->
     <link rel="modulepreload" href="store.js">
-    <link rel="modulepreload" href="../shared/js/index.js">
+    <link rel="modulepreload" href="../shared/js/mobility/index.js">
     <link rel="modulepreload" href="../shared/js/store-source.js">
     <script type="module" src="main.js"></script>
 </head>
@@ -26,7 +26,7 @@
     <svg class="sprite" aria-hidden="true" focusable="false">
         <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
         <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21c-4.5-5-7-8.3-7-11.5a7 7 0 0 1 14 0c0 3.2-2.5 6.5-7 11.5Z"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
-        <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 5 13.5h5.7L9 22l9.5-12h-6L13.5 2Z"/></symbol>
+        <symbol id="i-agent" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="9.8" r="4.1"/><rect x="3.1" y="7.6" width="3.8" height="5.4" rx="1.9"/><rect x="17.1" y="7.6" width="3.8" height="5.4" rx="1.9"/><circle cx="15.2" cy="15.2" r="1.1"/><path d="M3.6 22.6c0-3.3 3.8-5.7 8.4-5.7s8.4 2.4 8.4 5.7Z"/></g><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 11.2v-1a7 7 0 0 1 14 0v1"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M19 12.8v.4c0 1.2-1 2-2.4 2h-1.4"/></symbol>
         <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
         <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -64,8 +64,9 @@
         </div>
 
         <div class="hero__actions">
+            <a class="btn btn--wa btn--lg" href="https://wa.me/5588982218989" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Chamar no WhatsApp</span></a>
             <button type="button" class="btn btn--primary btn--lg" data-open="test-ride">Agendar Test Ride Grátis</button>
-            <button type="button" class="btn btn--ghost btn--lg" data-open="consultor">Falar com Consultor IA</button>
+            <button type="button" class="btn btn--ghost btn--lg" data-open="consultor">Falar com atendente virtual</button>
             <ul class="hero__facts">
                 <li>Sem CNH (autopropelidos)</li>
                 <li>Tomada comum</li>
@@ -199,7 +200,7 @@
         </div>
     </footer>
 
-    <button type="button" class="fab" data-open="consultor" aria-label="Abrir Consultor NEW"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><span>Consultor NEW</span></button>
+    <button type="button" class="fab" data-open="consultor" aria-label="Abrir atendente virtual"><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg><span class="fab__label">Atendente virtual</span></button>
 
     <!-- Painel: ficha, test ride, dica e vídeo -->
     <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
@@ -209,12 +210,12 @@
         </div>
     </dialog>
 
-    <!-- Consultor -->
+    <!-- Atendente virtual (IA); o id "consultor" é o gancho do JS -->
     <dialog class="chat" id="consultor" aria-labelledby="consultor-title">
         <div class="chat__panel">
             <header class="chat__head">
-                <span class="chat__avatar"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
-                <div><h2 id="consultor-title">Consultor NEW</h2><p>Assistente virtual, 24h</p></div>
+                <span class="chat__avatar"><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg></span>
+                <div><h2 id="consultor-title">Atendente virtual</h2><p>Inteligência artificial, 24h</p></div>
                 <button type="button" class="close" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
             </header>
             <div class="chat__scroll" data-log role="log" aria-live="polite"></div>
