@@ -1,0 +1,17 @@
+// Segmento energia solar: visual próprio (claro, limpo, de tecnologia), sem herdar a vitrine da mobilidade.
+// Do núcleo vêm só as peças estruturais; o resto é deste segmento. O tema (cores, raios, fonte) vem das
+// custom properties do style.scss de cada cliente. A ordem abaixo é a ordem do CSS gerado.
+@forward '../base';
+@forward '../controls';
+@forward '../carousel';
+@forward '../visit';
+@forward '../overlay';
+@forward '../consultant';
+@forward 'theme';
+@forward 'hero';
+@forward 'kits';
+@forward 'calculator';
+@forward 'hub';
+@forward 'how';
+@forward 'contact';
+@forward 'overlays';

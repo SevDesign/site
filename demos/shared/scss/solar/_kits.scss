@@ -1,0 +1,99 @@
+// Cards de sistema: pouca informação, bem espaçada. O resto fica na ficha e no simulador.
+@use '../mixins' as *;
+
+.kits-section {
+  background: #fff;
+}
+
+// Reserva a altura antes do JS montar os cards (CLS)
+.track--kits {
+  min-height: 27rem;
+}
+
+.kit {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 1px 2px rgba(15, 31, 36, 0.05), 0 18px 40px -18px rgba(15, 31, 36, 0.28);
+    }
+  }
+
+  &__media {
+    position: relative;
+    padding: 2.25rem 1.5rem 0.75rem;
+    background: linear-gradient(180deg, var(--sky) 0%, var(--stage) 100%);
+
+    .tag {
+      position: absolute;
+      top: 0.875rem;
+      left: 0.875rem;
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  &__name {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  &__range {
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  &__saving {
+    display: grid;
+    margin-top: 1rem;
+
+    span {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    strong {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--brand-deep);
+    }
+
+    small {
+      margin-left: 0.125rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--ink-muted);
+    }
+  }
+
+  &__meta {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding: 1.25rem;
+
+    .btn--soft {
+      flex: 1;
+    }
+  }
+}

@@ -1,0 +1,199 @@
+// Topo e hero: claro, com a ilustração num painel de céu e um cartão de exemplo calculado ao vivo.
+@use '../mixins' as *;
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem 1.5rem;
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    white-space: nowrap;
+  }
+
+  // Celular pequeno: o WhatsApp nunca sai do topo; a localização fica a uma rolagem
+  @media (max-width: 359px) {
+    .btn--icon {
+      display: none;
+    }
+  }
+
+  @include from-desktop {
+    padding-block: 1.5rem 2rem;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+
+  &__mark {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  &__name {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  &__tag {
+    padding-left: 0.625rem;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    border-left: 1px solid var(--line-strong);
+
+    @media (max-width: 479px) {
+      display: none;
+    }
+  }
+}
+
+.hero {
+  padding: 0 var(--gutter) 3rem;
+  background:
+    radial-gradient(90% 60% at 85% 10%, var(--brand-soft) 0%, transparent 70%),
+    var(--paper);
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  h1 {
+    font-size: clamp(2.375rem, 9vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  &__lead {
+    max-width: 34rem;
+    margin-top: 1rem;
+    font-size: clamp(1rem, 3.8vw, 1.1875rem);
+    color: var(--ink-soft);
+  }
+
+  // Simular ocupa a linha; WhatsApp e atendente virtual dividem a de baixo em partes iguais
+  // e, sem espaço para os dois (320px), empilham em vez de quebrar o texto
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    max-width: 26rem;
+    margin-top: 1.75rem;
+
+    .btn {
+      flex: 1 1 0;
+      white-space: nowrap;
+    }
+
+    > :first-child {
+      flex-basis: 100%;
+    }
+
+    @media (max-width: 413px) {
+      .btn {
+        padding-inline: 0.875rem;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  // Céu atrás da ilustração; o gramado continua por baixo e recebe o cartão de exemplo
+  &__visual {
+    margin: 0;
+    padding-bottom: 1rem;
+    overflow: hidden;
+    background: var(--lawn);
+    border-radius: 28px;
+  }
+
+  &__scene {
+    padding-top: 1.25rem;
+    background: linear-gradient(180deg, var(--sky) 0%, #ebf5f2 100%);
+
+    img {
+      width: 100%;
+    }
+  }
+
+  // Cartão de exemplo: vidro claro, sobre a faixa de gramado (não cobre a casa)
+  &__card {
+    position: relative;
+    display: grid;
+    gap: 0.125rem;
+    margin: -1.5rem 1rem 0;
+    padding: 0.875rem 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+  }
+
+  &__card-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  &__card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--brand-deep);
+
+    small {
+      margin-left: 0.25rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--ink-soft);
+    }
+  }
+
+  &__card-meta {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  @include from-tablet {
+    &__card {
+      width: 19rem;
+    }
+  }
+
+  @include from-desktop {
+    padding-bottom: 5rem;
+
+    &__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      align-items: center;
+      gap: 4rem;
+    }
+
+    &__visual {
+      padding-bottom: 1.5rem;
+    }
+
+    &__scene {
+      padding-top: 2rem;
+    }
+
+    &__card {
+      margin: -2rem 1.5rem 0;
+    }
+  }
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#f6f8f7">
+    <title>Sol Norte Energia | Energia solar em Sobral - CE</title>
+    <meta name="description" content="Veja quanto custa e quanto rende a energia solar na sua conta de luz. Sistemas para casas, comércios e sítios em Sobral e região.">
+    <meta property="og:title" content="Sol Norte Energia | Energia solar em Sobral - CE">
+    <meta property="og:description" content="Veja quanto custa e quanto rende a energia solar na sua conta de luz.">
+    <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+
+    <link rel="preload" href="../shared/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Dados do fornecedor em store.js -->
+    <link rel="modulepreload" href="store.js">
+    <link rel="modulepreload" href="../shared/js/solar/index.js">
+    <link rel="modulepreload" href="../shared/js/store-source.js">
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+
+    <!-- Ícones -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0f766e"/><path d="M8 21a8 8 0 0 1 16 0Z" fill="#f5b546"/><path d="M6 21h20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M16 8.5v2.6M9.5 11.2l1.8 1.8M22.5 11.2l-1.8 1.8" stroke="#f5b546" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21c-4.5-5-7-8.3-7-11.5a7 7 0 0 1 14 0c0 3.2-2.5 6.5-7 11.5Z"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+        <symbol id="i-agent" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="9.8" r="4.1"/><rect x="3.1" y="7.6" width="3.8" height="5.4" rx="1.9"/><rect x="17.1" y="7.6" width="3.8" height="5.4" rx="1.9"/><circle cx="15.2" cy="15.2" r="1.1"/><path d="M3.6 22.6c0-3.3 3.8-5.7 8.4-5.7s8.4 2.4 8.4 5.7Z"/></g><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 11.2v-1a7 7 0 0 1 14 0v1"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M19 12.8v.4c0 1.2-1 2-2.4 2h-1.4"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8c-.7-.5-1.6 0-1.6.8Z"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8Z"/></symbol>
+        <symbol id="i-panel" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 9h28l4 22H6Z"/><path d="M8 20h32M19 9l-1.5 22M29 9l1.5 22M24 31v8M16 39h16"/></g></symbol>
+        <symbol id="i-inverter" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="6" width="30" height="36" rx="3"/><rect x="15" y="12" width="18" height="10" rx="1.5"/><path d="m17.5 19 3-3 3 2.5 4.5-4"/><circle cx="24" cy="32" r="4"/></g></symbol>
+        <symbol id="i-doc" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 5h17l8 8v30H12Z"/><path d="M29 5v8h8M18 22h12M18 28h12M18 34h7"/><circle cx="33" cy="36" r="5"/></g></symbol>
+        <symbol id="i-box" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5 41 13v22L24 43 7 35V13Z"/><path d="m7 13 17 8 17-8M24 21v22M15.5 9l17 8"/></g></symbol>
+        <symbol id="i-shield" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5 39 11v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11Z"/><path d="m17 24 5 5 9-10"/></g></symbol>
+    </svg>
+
+    <!-- A. Hero -->
+    <section class="hero" id="topo">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Sol Norte Energia, início">
+                <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+                <span class="brand__name">Sol Norte</span>
+                <span class="brand__tag">Energia solar</span>
+            </a>
+            <div class="topbar__actions">
+                <a class="btn btn--ghost btn--icon" href="#atendimento" aria-label="Onde atendemos"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></a>
+                <a class="btn btn--wa btn--compact" data-wa="Olá! Vim pela página e quero saber sobre energia solar." href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
+            </div>
+        </header>
+
+        <div class="hero__grid">
+            <div class="hero__text">
+                <p class="eyebrow">Energia solar em Sobral e região</p>
+                <h1>Conta de luz menor, todo mês.</h1>
+                <p class="hero__lead">Sistemas sob medida para casas, comércios e sítios. Simule o investimento e o retorno em segundos.</p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary btn--lg" href="#simulador">Simular minha economia</a>
+                    <a class="btn btn--wa btn--lg" data-wa="Olá! Vim pela página e quero um orçamento de energia solar." href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
+                    <button type="button" class="btn btn--ghost btn--lg" data-open="consultor">Atendente virtual</button>
+                </div>
+            </div>
+
+            <!-- Trocar por foto real de obra (740x490) -->
+            <figure class="hero__visual">
+                <div class="hero__scene"><img src="img/hero.svg" alt="Casa e comércio com placas solares no telhado" width="740" height="490" fetchpriority="high"></div>
+                <figcaption class="hero__card">
+                    <span class="hero__card-label">Exemplo · <span data-hero="bill">conta de R$ 600</span></span>
+                    <strong class="hero__card-value"><span data-hero="saving">R$ 487</span><small>/mês de economia</small></strong>
+                    <span class="hero__card-meta" data-hero="meta">8 placas</span>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <main>
+        <!-- B. Sistemas -->
+        <section class="section kits-section" id="sistemas" aria-labelledby="sistemas-title">
+            <div class="container section__head">
+                <div>
+                    <p class="eyebrow">Sistemas</p>
+                    <h2 id="sistemas-title">Escolha pela sua conta de luz</h2>
+                </div>
+                <div class="arrows">
+                    <button type="button" data-prev aria-label="Sistemas anteriores"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" data-next aria-label="Próximos sistemas"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+            </div>
+            <div class="filters" data-filters></div>
+            <p class="visually-hidden" data-status aria-live="polite"></p>
+            <div class="track track--kits" data-track role="list" aria-label="Sistemas de energia solar"></div>
+        </section>
+
+        <!-- C. Simulador -->
+        <section class="section calc-section" id="simulador" aria-labelledby="simulador-title">
+            <div class="container">
+                <div class="section__head">
+                    <div>
+                        <p class="eyebrow">Simulador</p>
+                        <h2 id="simulador-title">Quanto custa e quanto rende</h2>
+                    </div>
+                </div>
+
+                <div class="calc" data-mode="easy">
+                    <div class="calc__modes" data-modes></div>
+                    <div class="calc__grid">
+                        <div class="calc__inputs">
+                            <div class="field">
+                                <span class="field__label">Onde vai instalar?</span>
+                                <div data-place></div>
+                            </div>
+
+                            <div class="field field--range" data-show="easy">
+                                <label for="calc-bill">Quanto vem na sua conta de luz?</label>
+                                <output for="calc-bill" data-bill></output>
+                                <input type="range" id="calc-bill">
+                                <p class="field__hint">Use a média dos últimos meses.</p>
+                            </div>
+
+                            <div class="calc__more" data-show="full">
+                                <div class="field field--range">
+                                    <label for="calc-kwh-value">Consumo médio por mês</label>
+                                    <span class="field__value"><input type="number" id="calc-kwh-value" inputmode="numeric"> kWh</span>
+                                    <input type="range" id="calc-kwh" aria-label="Consumo médio por mês, em kWh">
+                                    <p class="field__hint">Está na conta de luz, no histórico de consumo.</p>
+                                </div>
+                                <div class="calc__pair" data-numbers></div>
+                                <div class="field">
+                                    <span class="field__label">Padrão de entrada</span>
+                                    <div data-connections></div>
+                                    <p class="field__hint">Aparece na conta: monofásico, bifásico ou trifásico.</p>
+                                </div>
+                                <div class="field">
+                                    <span class="field__label">Telhado</span>
+                                    <div data-roofs></div>
+                                </div>
+                                <div class="field">
+                                    <span class="field__label">Pagamento</span>
+                                    <div data-payment></div>
+                                </div>
+                                <div class="calc__financing" data-financing hidden>
+                                    <div class="field field--range">
+                                        <label for="calc-down">Entrada</label>
+                                        <output for="calc-down" data-down></output>
+                                        <input type="range" id="calc-down">
+                                    </div>
+                                    <div class="field">
+                                        <span class="field__label">Prazo</span>
+                                        <div data-months></div>
+                                    </div>
+                                    <p class="field__hint" data-finance-note></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="calc__results">
+                            <div class="calc__summary" aria-live="polite">
+                                <div class="calc__tiles">
+                                    <div class="calc__tile">
+                                        <p class="calc__tile-label">Você investe</p>
+                                        <p class="calc__tile-value" data-invest></p>
+                                        <p class="calc__tile-sub" data-invest-sub></p>
+                                    </div>
+                                    <div class="calc__tile calc__tile--save">
+                                        <p class="calc__tile-label">Você economiza</p>
+                                        <p class="calc__tile-value" data-save></p>
+                                        <p class="calc__tile-sub" data-save-sub></p>
+                                    </div>
+                                </div>
+                                <p class="calc__verdict" data-verdict></p>
+                            </div>
+
+                            <div class="bills" data-bills></div>
+                            <div class="calc__system" data-system></div>
+                            <p class="calc__alert" data-cap hidden></p>
+
+                            <div class="calc__details" data-show="full">
+                                <div class="calc__block">
+                                    <h3>Seu sistema</h3>
+                                    <dl class="stats" data-stats></dl>
+                                </div>
+                                <div class="calc__block">
+                                    <h3>Geração mês a mês</h3>
+                                    <div class="chart" data-chart></div>
+                                </div>
+                                <div class="calc__block">
+                                    <h3>Sua conta com energia solar</h3>
+                                    <dl class="rows" data-breakdown></dl>
+                                </div>
+                                <div class="calc__block">
+                                    <h3>Em 25 anos</h3>
+                                    <dl class="rows" data-longterm></dl>
+                                </div>
+                                <details class="calc__premises">
+                                    <summary><span>Como calculamos</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                                    <ul data-premises></ul>
+                                </details>
+                            </div>
+
+                            <p class="calc__note" data-note></p>
+                            <div data-send></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- D. Obras, vídeos e dicas -->
+        <section class="section hub" id="obras" aria-labelledby="obras-title">
+            <div class="container section__head">
+                <div>
+                    <p class="eyebrow">Obras e dicas</p>
+                    <h2 id="obras-title">Quem já instalou e o que vale saber</h2>
+                </div>
+                <div class="arrows">
+                    <button type="button" data-prev aria-label="Conteúdos anteriores"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" data-next aria-label="Próximos conteúdos"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+            </div>
+            <div class="filters" data-filters></div>
+            <div class="track track--hub" data-track role="list" aria-label="Obras, vídeos e dicas"></div>
+        </section>
+
+        <!-- E. Como funciona -->
+        <section class="section how" id="como-funciona" aria-labelledby="como-title">
+            <div class="container">
+                <div class="section__head">
+                    <div>
+                        <p class="eyebrow">Como funciona</p>
+                        <h2 id="como-title">Da visita ao sistema gerando</h2>
+                    </div>
+                </div>
+                <ol class="steps" data-steps></ol>
+                <div class="how__trust">
+                    <h3>O que garante o seu sistema</h3>
+                    <ul class="trust" data-trust></ul>
+                </div>
+                <div class="how__cta" data-cta></div>
+            </div>
+        </section>
+
+        <!-- F. Dúvidas e atendimento -->
+        <section class="section contact" id="atendimento" aria-label="Dúvidas e atendimento">
+            <div class="container contact__grid">
+                <div>
+                    <p class="eyebrow">Dúvidas</p>
+                    <h2>Antes de instalar</h2>
+                    <div class="faq" data-faq></div>
+                </div>
+                <div>
+                    <p class="eyebrow">Atendimento</p>
+                    <h2>Sobral e região</h2>
+                    <div class="place">
+                        <a class="place__map" data-maps href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" aria-label="Abrir rota no Google Maps">
+                            <img src="img/mapa.svg" alt="" width="720" height="400" loading="lazy" decoding="async">
+                        </a>
+                        <div class="place__body">
+                            <ul class="region" data-region aria-label="Cidades atendidas"></ul>
+                            <address data-store="address">Centro, Sobral - CE</address>
+                            <dl class="place__hours" data-hours></dl>
+                            <a class="btn btn--dark btn--block" data-maps href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Abrir rota no Google Maps</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__row">
+            <span class="brand">
+                <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+                <span class="brand__name">Sol Norte</span>
+            </span>
+            <p class="footer__credit"><span data-store="name">Sol Norte Energia</span> · Desenvolvido por Sev Market</p>
+        </div>
+    </footer>
+
+    <button type="button" class="fab" data-open="consultor" aria-label="Abrir atendente virtual"><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg><span class="fab__label">Atendente virtual</span></button>
+
+    <!-- Painel: detalhes do sistema, visita técnica, dica e vídeo -->
+    <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+        <div class="sheet__panel">
+            <button type="button" class="close" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            <div class="sheet__body" data-body></div>
+        </div>
+    </dialog>
+
+    <!-- Atendente virtual (IA); o id "consultor" é o gancho do JS -->
+    <dialog class="chat" id="consultor" aria-labelledby="consultor-title">
+        <div class="chat__panel">
+            <header class="chat__head">
+                <span class="chat__avatar"><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg></span>
+                <div><h2 id="consultor-title">Atendente virtual</h2><p>Inteligência artificial, 24h</p></div>
+                <button type="button" class="close" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </header>
+            <div class="chat__scroll" data-log role="log" aria-live="polite"></div>
+            <div class="chat__options" data-options></div>
+            <form class="chat__form" autocomplete="off">
+                <label class="visually-hidden" for="chat-input">Escreva sua dúvida</label>
+                <input type="text" id="chat-input" maxlength="500" placeholder="Escreva sua dúvida" enterkeyhint="send">
+                <button type="submit" aria-label="Enviar"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+            </form>
+            <div class="chat__handoff">
+                <p data-summary hidden></p>
+                <a class="btn btn--wa btn--block" data-handoff href="#" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Falar com especialista levando esse resumo</span></a>
+            </div>
+        </div>
+    </dialog>
+
+    <noscript><p class="noscript">Ative o JavaScript para ver os sistemas e simular a economia.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,63 @@
+// Dúvidas, atendimento e rodapé (por cima de ../visit: .faq, .place, .footer).
+@use '../mixins' as *;
+
+.contact {
+  background: #fff;
+
+  &__grid {
+    display: grid;
+    gap: 3.5rem;
+
+    @include from-desktop {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+    }
+  }
+}
+
+.faq {
+  border-top-color: var(--line);
+
+  details {
+    border-bottom-color: var(--line);
+  }
+
+  summary {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--ink-soft);
+  }
+}
+
+.place {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  &__map img {
+    width: 100%;
+  }
+}
+
+.region {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+
+  li {
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--brand-deep);
+    background: var(--brand-soft);
+    border-radius: 999px;
+  }
+}
+
+.footer {
+  .brand {
+    color: #fff;
+  }
+}

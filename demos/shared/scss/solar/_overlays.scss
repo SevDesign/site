@@ -1,0 +1,130 @@
+// Ficha do sistema, formulário, chat e botão flutuante no visual do segmento (por cima de ../overlay e ../consultant).
+@use '../mixins' as *;
+
+.sheet__panel {
+  border-radius: 24px 24px 0 0;
+}
+
+.ficha {
+  &__media {
+    background: linear-gradient(180deg, var(--sky) 0%, var(--stage) 100%);
+    border-radius: 24px 24px 0 0;
+  }
+
+  // Três números que decidem a compra, antes de qualquer tabela
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+
+    > div {
+      padding: 0.75rem;
+      background: var(--paper);
+      border-radius: 12px;
+    }
+
+    dt {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    dd {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    > :first-child {
+      background: var(--brand-soft);
+
+      dd {
+        color: var(--brand-deep);
+      }
+    }
+  }
+
+  &__table {
+    border-top-color: var(--line);
+
+    div {
+      border-bottom-color: var(--line);
+    }
+  }
+}
+
+// Preço da ficha: à vista em destaque, parcela embaixo
+.sheet .price {
+  display: grid;
+  gap: 0.125rem;
+
+  strong {
+    font-size: 1.25rem;
+  }
+
+  span {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+}
+
+.chat {
+  &__head {
+    background: var(--night);
+  }
+
+  &__avatar {
+    border-radius: 50%;
+  }
+
+  &__form {
+    input {
+      border-width: 1px;
+      border-radius: 999px;
+    }
+
+    button {
+      background: var(--brand);
+      border-radius: 50%;
+    }
+  }
+
+  @include from-tablet {
+    &__panel {
+      border-radius: 24px;
+    }
+  }
+}
+
+.chat-option {
+  font-weight: 500;
+  border-width: 1px;
+}
+
+.msg p {
+  border-radius: 16px;
+}
+
+.chat-model {
+  border-width: 1px;
+  border-radius: 16px;
+
+  img {
+    background: linear-gradient(180deg, var(--sky) 0%, var(--stage) 100%);
+    border-radius: 10px;
+  }
+}
+
+// Botão flutuante do atendente virtual: círculo na cor da marca; o selo de não lida vem no tom do sol
+.fab {
+  background: var(--brand);
+  border-color: transparent;
+
+  .icon {
+    color: #fff;
+  }
+}
+
+.fab-teaser {
+  border-radius: 20px 20px 6px;
+  box-shadow: 0 1px 2px rgba(15, 31, 36, 0.06), 0 18px 40px -16px rgba(15, 31, 36, 0.36);
+}

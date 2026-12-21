@@ -1,0 +1,51 @@
+// Demo Sol Norte Energia (demos/solar-sobral/) → demos/solar-sobral/style.css
+@use '../shared/scss/solar';
+
+:root {
+  // Marca: verde-azulado de tecnologia limpa, com um toque de sol
+  --brand: #0f766e;
+  --brand-deep: #115e59;
+  --brand-soft: #e3f2ee;
+  --sun: #f5b546;
+
+  // Superfícies claras
+  --paper: #f6f8f7;
+  --surface-alt: #eef3f1;
+  --stage: #e8f1ee;
+  --sky: #dcecee;
+  --lawn: #dcecdf;
+  --track: #edf1ef;
+  --line: #e3e9e6;
+  --line-strong: #c9d4d0;
+
+  // Texto
+  --ink: #0f1f24;
+  --ink-soft: #3b4c52;
+  --ink-muted: #5f7177;
+
+  // Escuro: rodapé, cabeçalho do chat, botão escuro
+  --night: #0f2a2c;
+  --graphite: #16363a;
+  --navy: #0f766e;
+  --night-muted: #a8bfbe;
+
+  // Acento das peças do núcleo (avatar do chat)
+  --volt: #f5b546;
+  --volt-deep: #e9a325;
+
+  // Gráficos (cores validadas para gráfico sobre branco)
+  --chart: #0d9488;
+  --chart-muted: #b9c6c2;
+  --chart-grid: #e7ecea;
+
+  // Só em links de WhatsApp
+  --whatsapp: #15803d;
+  --whatsapp-deep: #116932;
+
+  --focus: #2563eb;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 1px 2px rgba(15, 31, 36, 0.04), 0 12px 32px -16px rgba(15, 31, 36, 0.18);
+  --gutter: max(1.25rem, calc((100% - 72rem) / 2));
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
